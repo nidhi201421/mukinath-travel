@@ -1,0 +1,109 @@
+{% extends "pages/base.html" %}
+{% load static %}
+{% block content %}
+
+        <!-- Header Start -->
+        <div class="container-fluid bg-breadcrumb">
+            <div class="container text-center py-5" style="max-width: 900px;">
+                <h4 class="text-white display-4 mb-4 wow fadeInDown" data-wow-delay="0.1s">Our Rental Packages</h4>
+                <ol class="breadcrumb d-flex justify-content-center mb-0 wow fadeInDown" data-wow-delay="0.3s">
+                    <li class="breadcrumb-item"><a href="{% url 'main:home' %}">Home</a></li>
+                    <li class="breadcrumb-item"><a href="#">Pages</a></li>
+                    <li class="breadcrumb-item active text-white">Rental Packages</li>
+                </ol>       
+            </div>
+
+        </div>
+        <!-- Header End -->
+
+        <!-- Package Start -->
+<div class="container-fluid package py-5">
+    <div class="container py-5">
+
+        <!-- Section Title -->
+        <div class="text-center mx-auto pb-5" style="max-width: 800px;">
+            <h1 class="display-5 text-capitalize mb-3">Explore Our Rental Packages</h1>
+            <p class="mb-0">
+                Discover our range of rental packages designed to meet your needs.
+            </p>
+        </div>
+
+        <div class="row g-4">
+
+            {% for package in packages %}
+            <div class="col-lg-4">
+
+                <div class="package-item shadow-sm rounded overflow-hidden h-100">
+
+                    <!-- Image -->
+                    <div class="package-img position-relative">
+                        <div class="package-img position-relative" style="height:250px; overflow:hidden;">
+    <img src="{{ package.image.url }}" 
+         class="w-100 h-100" 
+         style="object-fit: cover;" 
+         alt="{{ package.name }}">
+    <div class="position-absolute top-0 end-0 bg-primary text-white px-3 py-2 m-2 rounded">
+        Rs. {{ package.price }}
+    </div>
+</div>
+
+                        <!-- Price -->
+                        <div class="position-absolute top-0 end-0 bg-primary text-white px-3 py-2 m-2 rounded">
+                            Rs. {{ package.price }}
+                        </div>
+                    </div>
+
+                    <!-- Content -->
+                    <div class="package-content p-4">
+
+                        <!-- Title -->
+                        <h4 class="mb-2">{{ package.name }}</h4>
+
+                        <!-- Location -->
+                        {% if package.location %}
+                        <p class="text-muted mb-2">
+                            <i class="fa fa-map-marker-alt text-primary"></i>
+                            {{ package.location }}
+                        </p>
+                        {% endif %}
+
+                        <!-- Info Row -->
+                        <div class="d-flex justify-content-between mb-3 small text-muted">
+                            {% if package.duration %}
+                            <span>
+                                <i class="fa fa-clock text-primary"></i>
+                                {{ package.duration }}
+                            </span>
+                            {% endif %}
+
+                            {% if package.people %}
+                            <span>
+                                <i class="fa fa-users text-primary"></i>
+                                {{ package.people }}
+                            </span>
+                            {% endif %}
+                        </div>
+
+                        <!-- Description -->
+                        <p class="mb-3">
+                            {{ package.description|truncatewords:15|safe }}
+                        </p>
+
+                        <!-- Button -->
+                        <a href="{% url 'main:package_detail' id=package.id %}" 
+                           class="btn btn-secondary rounded-pill w-100">
+                           Explore Package
+                           <i class="fa fa-arrow-right ms-2"></i>
+                        </a>
+
+                    </div>
+                </div>
+
+            </div>
+            {% endfor %}
+
+        </div>
+    </div>
+</div>
+<!-- Package End -->
+{% endblock %}

@@ -1,0 +1,219 @@
+{% extends 'dashboard/base.html' %}
+{% load static %}
+
+{% block body %}
+<div class="content-page">
+  <div class="content">
+    <div class="container-fluid">
+
+            {% if messages %}
+  <div class="container mt-3">
+    {% for message in messages %}
+      <div class="alert 
+                  {% if message.tags %}alert-{{ message.tags }}{% else %}alert-info{% endif %} 
+                  alert-dismissible fade show" role="alert">
+        {{ message }}
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+      </div>
+    {% endfor %}
+  </div>
+{% endif %}
+
+      <div class="d-flex justify-content-between align-items-center mb-3">
+        <h4>Packages</h4>
+        <button class="btn btn-success" data-bs-toggle="modal" data-bs-target="#packageModal" onclick="resetPackageForm()">
+          + Add Package
+        </button>
+      </div>
+
+      <!-- 🔥 TABLE -->
+      <div class="card shadow-sm mb-4">
+        <div class="card-body">
+          <div class="table-responsive">
+          <table class="table table-bordered table-hover align-middle">
+            <thead class="table-light">
+              <tr>
+                <th>SN</th>
+                <th>Name</th>
+                <th>Description</th>
+                <th>Price</th>
+                <th>Location</th>
+                <th>Duration</th>
+                <th>People</th>
+                <th>Image</th>
+                <th>Order</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for package in packages %}
+              <tr>
+                <td>{{ forloop.counter }}</td>
+                <td>{{ package.name }}</td>
+                <td>{{ package.description|safe|truncatechars:100 }}</td>
+                <td>{{ package.price }}</td>
+                <td>{{ package.location }}</td>
+                <td>{{ package.duration }}</td>
+                <td>{{ package.people }}</td>
+                <td>
+                  {% if package.image %}
+                    <img src="{{ package.image.url }}" width="70">
+                  {% endif %}
+                </td>
+                <td>{{ package.order }}</td>
+                <td>
+                  <!-- EDIT BUTTON -->
+                  <button class="btn btn-sm btn-primary"
+                    onclick="editPackage(
+                      '{{ package.id }}',
+                      '{{ package.name|escapejs }}',
+                      '{{ package.description|escapejs }}',
+                      '{{ package.price }}',
+                      '{{ package.order }}',
+                      '{{ package.location|escapejs }}',
+                      '{{ package.duration|escapejs }}',
+                      '{{ package.people|escapejs }}'
+                    )">
+                    Edit
+                  </button>
+
+                  <!-- DELETE -->
+                  <a href="{% url 'customDashboard:package_delete' package.id %}" class="btn btn-sm btn-danger" onclick="return confirm('Delete this package?')">
+                    Delete
+                  </a>
+                </td>
+              </tr>
+              {% empty %}
+              <tr>
+                <td colspan="7" class="text-center">No Packages Found</td>
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- 🔥 MODAL (CREATE / UPDATE PACKAGE) -->
+<div class="modal fade" id="packageModal" tabindex="-1" aria-labelledby="packageModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-lg">
+    <div class="modal-content">
+      <div class="modal-header bg-primary text-white">
+        <h5 class="modal-title" id="packageModalLabel">Add Package</h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        <form method="POST" enctype="multipart/form-data" onsubmit="syncEditor()">
+          {% csrf_token %}
+          {{ form.media }}
+          <input type="hidden" name="package_id" id="package_id">
+
+          <div class="mb-3">
+            <label for="id_name" class="form-label">Name</label>
+            {{ form.name }}
+          </div>
+
+          <div class="mb-3">
+            <label for="id_description" class="form-label">Description</label>
+            {{ form.description}}
+          </div>
+
+          <div class="mb-3">
+            <label for="id_price" class="form-label">Price</label>
+            {{ form.price }}
+          </div>
+
+          <div class="mb-3">
+            <label for="id_location" class="form-label">Location</label>
+            {{ form.location }}
+          </div>
+
+          <div class="mb-3">
+            <label for="id_duration" class="form-label">Duration</label>
+            {{ form.duration }}
+          </div>
+
+          <div class="mb-3">
+            <label for="id_people" class="form-label">People</label>
+            {{ form.people }}
+          </div>
+
+          <div class="mb-3">
+            <label for="id_image" class="form-label">Image</label>
+            {{ form.image }}
+          </div>
+
+          <div class="mb-3">
+            <label for="id_order" class="form-label">Order</label>
+            {{ form.order }}
+          </div>
+
+          <div class="mt-4 text-end">
+            <button type="submit" name="create" value="create" id="submitBtn" class="btn btn-success px-4">Save Package</button>
+            <button type="button" class="btn btn-secondary px-4" data-bs-dismiss="modal">Cancel</button>
+          </div>
+
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 🔥 JS FOR EDIT -->
+<!-- 🔥 JS FOR EDIT -->
+<script>
+  // ✅ Function to sync CKEditor content to the <textarea> before form submission
+  function syncEditor() {
+      if (window.editors && window.editors['id_description']) {
+          window.editors['id_description'].updateElement();
+      }
+  }
+
+  function editPackage(id, name, description, price, order, location, duration, people) {
+      document.getElementById('package_id').value = id;
+      document.getElementById('id_name').value = name;
+
+      if (window.editors && window.editors['id_description']) {
+          window.editors['id_description'].setData(description);
+      } else {
+          document.getElementById('id_description').value = description;
+      }
+
+      document.getElementById('id_price').value = price;
+      document.getElementById('id_order').value = order;
+      document.getElementById('id_location').value = location;
+      document.getElementById('id_duration').value = duration;
+      document.getElementById('id_people').value = people;
+
+      // Open modal
+      var packageModal = new bootstrap.Modal(document.getElementById('packageModal'));
+      packageModal.show();
+
+      // Update button text
+      let btn = document.getElementById('submitBtn');
+      btn.innerText = "Update Package";
+      btn.name = "update";
+      btn.value = "update"; // ✅ Important: for your backend to see 'update'
+  }
+
+  function resetPackageForm() {
+      document.getElementById('package_id').value = "";
+      document.getElementById('id_name').value = "";
+      document.getElementById('id_description').value = "";
+      document.getElementById('id_price').value = "";
+      document.getElementById('id_order').value = "";
+      document.getElementById('id_location').value = "";
+      document.getElementById('id_duration').value = "";
+      document.getElementById('id_people').value = "";
+
+      let btn = document.getElementById('submitBtn');
+      btn.innerText = "Add Package";
+      btn.name = "create";
+      btn.value = "create"; // ✅ Important for backend to see 'create'
+  }
+</script>
+{% endblock %}

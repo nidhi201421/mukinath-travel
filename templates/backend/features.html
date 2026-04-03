@@ -1,0 +1,142 @@
+{% extends 'dashboard/base.html' %}
+{% load static %}
+
+{% block body %}
+<div class="content-page">
+  <div class="content">
+    <div class="container-fluid">
+
+            {% if messages %}
+  <div class="container mt-3">
+    {% for message in messages %}
+      <div class="alert 
+                  {% if message.tags %}alert-{{ message.tags }}{% else %}alert-info{% endif %} 
+                  alert-dismissible fade show" role="alert">
+        {{ message }}
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+      </div>
+    {% endfor %}
+  </div>
+{% endif %}
+
+      <div class="d-flex justify-content-between align-items-center mb-3">
+        <h4>Features</h4>
+        <button class="btn btn-success" data-bs-toggle="modal" data-bs-target="#featureModal" onclick="resetFeatureForm()">
+          + Add Feature
+        </button>
+      </div>
+
+      <!-- TABLE -->
+      <div class="card shadow-sm mb-4">
+        <div class="card-body">
+          <div class="table-responsive">
+          <table class="table table-bordered table-hover align-middle">
+            <thead class="table-light">
+              <tr>
+                <th>SN</th>
+                <th>Title</th>
+                <th>Description</th>
+                <th>Icon Class</th>
+                <th>Position</th>
+                <th>Side</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for feature in features %}
+              <tr>
+                <td>{{ forloop.counter }}</td>
+                <td>{{ feature.title }}</td>
+                <td>{{ feature.description|safe|truncatechars:50 }}</td>
+                <td>{{ feature.icon_class }}</td>
+                <td>{{ feature.position }}</td>
+                <td>{{ feature.side }}</td>
+                <td>
+                  <button class="btn btn-sm btn-primary"
+                    onclick="editFeature(
+                      '{{ feature.id }}',
+                      '{{ feature.title|escapejs }}',
+                      '{{ feature.description|escapejs }}',
+                      '{{ feature.icon_class|escapejs }}',
+                      '{{ feature.position }}',
+                      '{{ feature.side }}'
+                    )">Edit</button>
+                  <a href="{% url 'customDashboard:feature_delete' feature.id %}" class="btn btn-sm btn-danger" onclick="return confirm('Delete this feature?')">Delete</a>
+                </td>
+              </tr>
+              {% empty %}
+              <tr><td colspan="7" class="text-center">No Features Found</td></tr>
+              {% endfor %}
+            </tbody>
+          </table>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- MODAL -->
+<div class="modal fade" id="featureModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-lg">
+    <div class="modal-content">
+      <div class="modal-header bg-primary text-white">
+        <h5 class="modal-title">Add Feature</h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <form method="POST">
+          {% csrf_token %}
+          {{ form.media }}
+          <input type="hidden" name="feature_id" id="feature_id">
+
+          <div class="mb-3"><label class="form-label">Title</label>{{ form.title }}</div>
+          <div class="mb-3"><label class="form-label">Description</label>{{ form.description }}</div>
+          <div class="mb-3"><label class="form-label">Icon Class</label>{{ form.icon_class }}</div>
+          <div class="mb-3"><label class="form-label">Position</label>{{ form.position }}</div>
+          <div class="mb-3"><label class="form-label">Side</label>{{ form.side }}</div>
+
+          <div class="mt-4 text-end">
+            <button type="submit" name="create" id="submitBtn" class="btn btn-success px-4">Save Feature</button>
+            <button type="button" class="btn btn-secondary px-4" data-bs-dismiss="modal">Cancel</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- JS -->
+<script>
+function editFeature(id, title, description, icon, position, side) {
+    document.getElementById('feature_id').value = id;
+    document.getElementById('id_title').value = title;
+    if (window.editors && window.editors['id_description']) {
+    window.editors['id_description'].setData(description);
+}
+    document.getElementById('id_icon_class').value = icon;
+    document.getElementById('id_position').value = position;
+    document.getElementById('id_side').value = side;
+
+    let btn = document.getElementById('submitBtn');
+    btn.innerText = "Update Feature";
+    btn.name = "update";
+
+    new bootstrap.Modal(document.getElementById('featureModal')).show();
+}
+
+function resetFeatureForm() {
+    document.getElementById('feature_id').value = "";
+    document.getElementById('id_title').value = "";
+    document.getElementById('id_description').value = "";
+    document.getElementById('id_icon_class').value = "";
+    document.getElementById('id_position').value = "";
+    document.getElementById('id_side').value = "";
+
+    let btn = document.getElementById('submitBtn');
+    btn.innerText = "Add Feature";
+    btn.name = "create";
+}
+</script>
+{% endblock %}

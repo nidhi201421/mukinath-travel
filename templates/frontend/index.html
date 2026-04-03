@@ -1,0 +1,546 @@
+{% extends 'pages/base.html' %}
+{% load static %}
+{% block content %}
+
+{% if messages %}
+  <div class="container mt-3">
+    {% for message in messages %}
+      <div class="alert 
+                  {% if message.tags %}alert-{{ message.tags }}{% else %}alert-info{% endif %} 
+                  alert-dismissible fade show" role="alert">
+        {{ message }}
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+      </div>
+    {% endfor %}
+  </div>
+{% endif %}
+
+<!-- Carousel Start -->
+<div class="header-carousel">
+    <div id="carouselId" class="carousel slide" data-bs-ride="carousel">
+
+        <div class="carousel-inner" role="listbox">
+
+            {% if hero_sections %}
+            {% with hero=hero_sections.0 %}
+
+            <div class="carousel-item active">
+
+                <!-- Background Image -->
+                <img src="{{ hero.background_image.url }}" class="img-fluid w-100" alt="slide">
+
+                <div class="carousel-caption d-flex align-items-center justify-content-center">
+                    <div class="container text-center">
+
+                        <!-- Centered Content -->
+                        <div class="mx-auto" style="max-width: 700px;">
+                            <h1 class="display-4 text-white mb-3">
+                                {{ hero.title }}
+                            </h1>
+
+                            <p class="text-white mb-4">
+                                {{ hero.subtitle|safe }}
+                            </p>
+
+                            {% if hero.button_text %}
+                            <button class="btn btn-light"
+        data-bs-toggle="modal"
+        data-bs-target="#bookingModal">
+    {{ hero.button_text }}
+</button>
+                            {% endif %}
+                        </div>
+
+                    </div>
+                </div>
+
+            </div>
+
+            {% endwith %}
+            {% endif %}
+
+        </div>
+    </div>
+</div>
+<!-- Carousel End -->
+
+        <!-- Features Start -->
+        <div class="container-fluid feature py-5">
+            <div class="container py-5">
+                <div class="text-center mx-auto pb-5 wow fadeInUp" data-wow-delay="0.1s" style="max-width: 800px;">
+                    <h1 class="display-5 text-capitalize mb-3">Our Features</h1>
+                    <p class="mb-0"> Features that set us apart in the car rental industry. We are committed to providing exceptional service, a wide selection of vehicles, and a seamless rental experience for our customers.</p>
+                </div>
+                <div class="row g-4 align-items-center">
+
+    <!-- LEFT FEATURES -->
+    <div class="col-xl-4">
+        <div class="row gy-4 gx-0">
+
+            {% for feature in features %}
+                {% if feature.side == 'left' %}
+                <div class="col-12 wow fadeInUp">
+                    <div class="feature-item">
+
+                        <div class="feature-icon">
+                            <span class="{{ feature.icon_class }} fa-2x"></span>
+                        </div>
+
+                        <div class="ms-4">
+                            <h5 class="mb-3">{{ feature.title }}</h5>
+                            <p class="mb-0">{{ feature.description|safe }}</p>
+                        </div>
+
+                    </div>
+                </div>
+                {% endif %}
+            {% endfor %}
+
+        </div>
+    </div>
+
+    <!-- CENTER IMAGE -->
+    <div class="col-lg-12 col-xl-4 wow fadeInUp">
+
+        <!-- Static OR make dynamic later -->
+        <img src="{% static 'img/features-img.png' %}" 
+             class="img-fluid w-100" 
+             style="object-fit: cover;" 
+             alt="Features">
+
+    </div>
+
+    <!-- RIGHT FEATURES -->
+    <div class="col-xl-4">
+        <div class="row gy-4 gx-0">
+
+            {% for feature in features %}
+                {% if feature.side == 'right' %}
+                <div class="col-12 wow fadeInUp">
+
+                    <div class="feature-item justify-content-end">
+
+                        <div class="text-end me-4">
+                            <h5 class="mb-3">{{ feature.title }}</h5>
+                            <p class="mb-0">{{ feature.description|safe }}</p>
+                        </div>
+
+                        <div class="feature-icon">
+                            <span class="{{ feature.icon_class }} fa-2x"></span>
+                        </div>
+
+                    </div>
+
+                </div>
+                {% endif %}
+            {% endfor %}
+
+        </div>
+    </div>
+
+</div>
+            </div>
+        </div>
+        <!-- Features End -->
+
+        <!-- About Start -->
+        <div class="container-fluid overflow-hidden about py-5">
+    <div class="container py-5">
+        <div class="row g-5">
+
+            <!-- LEFT CONTENT -->
+            <div class="col-xl-6 wow fadeInLeft" data-wow-delay="0.2s">
+                <div class="about-item">
+
+                    <div class="pb-5">
+                        <h1 class="display-5 text-capitalize">
+                            {{ about.title }}
+                        </h1>
+                        <p class="mb-0">
+                            {{ about.description|safe }}
+                        </p>
+                    </div>
+
+                    <div class="row g-4">
+
+                        <!-- Vision -->
+                        <div class="col-lg-6 d-flex">
+                            <div class="about-item-inner border p-4">
+                                <i class="fas fa-eye fa-3x text-secondary mb-3"></i>
+                                <h5 class="mb-3">Our Vision</h5>
+                                <p class="mb-0">{{ about.vision|safe }}</p>
+                            </div>
+                        </div>
+
+                        <!-- Mission -->
+                        <div class="col-lg-6 d-flex">
+                            <div class="about-item-inner border p-4">
+                                <i class="fas fa-bullseye fa-3x text-secondary mb-3"></i>
+                                <h5 class="mb-3">Our Mission</h5>
+                                <p class="mb-0">{{ about.mission|safe }}</p>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <p class="text-item my-4">
+                        {{ about.extra_text|safe }}
+                    </p>
+
+                    <div class="row g-4">
+
+                        <!-- Experience -->
+                        <div class="col-lg-6">
+                            <div class="text-center rounded bg-secondary p-4">
+                                <h1 class="display-6 text-white">
+                                    {{ about.years_of_experience }}+
+                                </h1>
+                                <h5 class="text-light mb-0">
+                                    Years Of Experience
+                                </h5>
+                            </div>
+                        </div>
+
+                        <!-- Static checklist (optional later dynamic banauna milxa) -->
+                        <div class="col-lg-6">
+                            <div class="rounded">
+                                <p><i class="fa fa-check-circle text-secondary me-1"></i>Trusted by thousands , </p>
+                                <p><i class="fa fa-check-circle text-secondary me-1"></i> We focus on quality service, </p>
+                                <p><i class="fa fa-check-circle text-secondary me-1"></i> Modern vehicles, </p>
+                                <p><i class="fa fa-check-circle text-secondary me-1"></i> Transparent pricing</p>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+            <!-- RIGHT IMAGES -->
+            <div class="col-xl-6 wow fadeInRight" data-wow-delay="0.2s">
+                <div class="about-img">
+
+                    <div class="img-1">
+    {% if about.image_1 %}
+        <img src="{{ about.image_1.url }}" 
+             class="img-fluid rounded h-100 w-100" alt="">
+    {% else %}
+        <img src="{% static 'images/default.png' %}" 
+             class="img-fluid rounded h-100 w-100" alt="">
+    {% endif %}
+</div>
+
+<div class="img-2">
+    {% if about.image_2 %}
+        <img src="{{ about.image_2.url }}" 
+             class="img-fluid rounded w-100" alt="">
+    {% else %}
+        <img src="{% static 'images/default.png' %}" 
+             class="img-fluid rounded w-100" alt="">
+    {% endif %}
+</div>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+        <!-- About End -->
+
+        <!-- Fact Counter -->
+        <div class="container-fluid counter py-5">
+            <div class="container py-5">
+                <div class="row g-5">
+    {% for counter in counters %}
+    <div class="col-md-6 col-lg-6 col-xl-3 wow fadeInUp" data-wow-delay="0.1s">
+        
+        <div class="counter-item text-center">
+            
+            <div class="counter-item-icon mx-auto">
+                <i class="{{ counter.icon_class }} fa-2x"></i>
+            </div>
+
+            <div class="counter-counting my-3">
+                <span class="text-white fs-2 fw-bold" data-toggle="counter-up">
+                    {{ counter.count }}
+                </span>
+                <span class="h1 fw-bold text-white">{{ counter.suffix }}</span>
+            </div>
+
+            <h4 class="text-white mb-0">{{ counter.title }}</h4>
+
+        </div>
+
+    </div>
+    {% endfor %}
+</div>
+            </div>
+        </div>
+        <!-- Fact Counter -->
+
+        <!-- Services Start -->
+        <div class="container-fluid service py-5">
+            <div class="container py-5">
+                <div class="text-center mx-auto pb-5 wow fadeInUp" data-wow-delay="0.1s" style="max-width: 800px;">
+                    <h1 class="display-5 text-capitalize mb-3">Our Services</h1>
+                    <p class="mb-0">We offer a wide range of services to meet all your transportation needs, ensuring a seamless and enjoyable car rental experience.</p>
+                </div>
+                <div class="row g-4">
+                {% for service in services %}
+<div class="col-md-6 col-lg-4 wow fadeInUp">
+    <div class="service-item p-4">
+        <div class="service-icon mb-4">
+            <i class="{{ service.icon }} fa-2x"></i>
+        </div>
+        <h5 class="mb-3">{{ service.title }}</h5>
+        <p class="mb-0">{{ service.description|safe }}</p>
+    </div>
+</div>
+{% endfor %}
+</div>
+            </div>
+        </div>
+        <!-- Services End -->
+
+        <!-- Car categories Start -->
+        <div class="container-fluid categories pb-5">
+            <div class="container pb-5">
+                <div class="text-center mx-auto pb-5 wow fadeInUp" data-wow-delay="0.1s" style="max-width: 800px;">
+                    <h1 class="display-5 text-capitalize mb-3">Vehicle Categories</h1>
+                    <p class="mb-0">Browse our selection of vehicles across various categories to find the perfect match for your needs.</p>
+                </div>
+                <div class="categories-carousel owl-carousel wow fadeInUp" data-wow-delay="0.1s">
+                {% for car in cars %}
+    <div class="categories-item p-4">
+        <div class="categories-item-inner">
+
+            <!-- Car Image -->
+            <div class="categories-img rounded-top">
+                <img src="{{ car.image.url }}" class="img-fluid w-100 rounded-top" alt="{{ car.name }}">
+            </div>
+
+            <div class="categories-content rounded-bottom p-4">
+
+                <!-- Car Name -->
+                <h4>{{ car.name }}</h4>
+
+                <!-- Review -->
+                <div class="categories-review mb-4">
+                    <div class="me-3">{{ car.review }} Review</div>
+                    <div class="d-flex justify-content-center text-secondary">
+                        {% for i in "12345" %}
+                            {% if forloop.counter <= car.review %}
+                                <i class="fas fa-star"></i>
+                            {% else %}
+                                <i class="fas fa-star text-body"></i>
+                            {% endif %}
+                        {% endfor %}
+                    </div>
+                </div>
+
+                <!-- Price -->
+                <div class="mb-4">
+                    <h4 class="bg-white text-secondary rounded-pill py-2 px-4 mb-0">
+                        Rs {{ car.price_per_day }}/Day
+                    </h4>
+                </div>
+
+                <!-- Features -->
+                <div class="row gy-2 gx-0 text-center mb-4">
+
+                    <div class="col-4 border-end border-white">
+                        <i class="fa fa-users text-dark"></i>
+                        <span class="text-body ms-1">{{ car.seats }} Seat</span>
+                    </div>
+
+                    <div class="col-4 border-end border-white">
+                        <i class="fa fa-car text-dark"></i>
+                        <span class="text-body ms-1">{{ car.transmission }}</span>
+                    </div>
+
+                    <div class="col-4">
+                        <i class="fa fa-gas-pump text-dark"></i>
+                        <span class="text-body ms-1">{{ car.fuel_type }}</span>
+                    </div>
+
+                    <div class="col-4 border-end border-white">
+                        <i class="fa fa-car text-dark"></i>
+                        <span class="text-body ms-1">{{ car.year }}</span>
+                    </div>
+
+                    <div class="col-4 border-end border-white">
+                        <i class="fa fa-cogs text-dark"></i>
+                        <span class="text-body ms-1">{{ car.transmission }}</span>
+                    </div>
+
+                    <div class="col-4">
+                        <i class="fa fa-road text-dark"></i>
+                        <span class="text-body ms-1">{{ car.mileage }}</span>
+                    </div>
+
+                </div>
+
+                <!-- Button -->
+                <button type="button"
+        class="btn btn-secondary rounded-pill d-flex justify-content-center py-3 w-100"
+        data-bs-toggle="modal"
+        data-bs-target="#bookingModal"
+        data-car-id="{{ car.id }}"
+        data-car-name="{{ car.name }}">
+    Book Now
+</button>
+
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+            </div>
+        </div>
+        <!-- Car categories End -->
+
+        <!-- Car Steps Start -->
+        <div class="container-fluid steps py-5">
+            <div class="container py-5">
+                <div class="text-center mx-auto pb-5 wow fadeInUp" data-wow-delay="0.1s" style="max-width: 800px;">
+                    <h1 class="display-5 text-capitalize text-white mb-3">{{ site_settings.site_name }} Process</h1>
+                    <p class="mb-0 text-white"> Car rental made easy! Follow our simple 3-step process to get on the road in no time. Choose your car, book online, and enjoy your ride!</p>
+                </div>
+                <div class="row g-4">
+                    <div class="col-lg-4 wow fadeInUp" data-wow-delay="0.1s">
+                        <div class="steps-item p-4 mb-4">
+                            <h4>Come In Contact</h4>
+                            <p class="mb-0">Come in contact with us to get more information about our car rental services.</p>
+                            <div class="setps-number">01.</div>
+                        </div>
+                    </div>
+                    <div class="col-lg-4 wow fadeInUp" data-wow-delay="0.3s">
+                        <div class="steps-item p-4 mb-4">
+                            <h4>Choose A Car</h4>
+                            <p class="mb-0">Browse our fleet and select the perfect car for your needs.</p>
+                            <div class="setps-number">02.</div>
+                        </div>
+                    </div>
+                    <div class="col-lg-4 wow fadeInUp" data-wow-delay="0.5s">
+                        <div class="steps-item p-4 mb-4">
+                            <h4>Enjoy Driving</h4>
+                            <p class="mb-0">Sit back, relax, and enjoy your journey with our reliable and comfortable vehicles.</p>
+                            <div class="setps-number">03.</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Car Steps End -->
+
+        <!-- Blog Start -->
+        <div class="container-fluid blog py-5">
+            <div class="container py-5">
+                <div class="text-center mx-auto pb-5 wow fadeInUp" data-wow-delay="0.1s" style="max-width: 800px;">
+                    <h1 class="display-5 text-capitalize mb-3">Blog & News</h1>
+                    <p class="mb-0">Stay updated with the latest news, tips, and insights from the world of car rentals through our informative blog posts.</p>
+                </div>
+                <div class="row g-4">
+
+    {% for blog in blogs %}
+    <div class="col-lg-4 d-flex wow fadeInUp" data-wow-delay="0.1s">
+
+        <div class="blog-item">
+
+            <!-- Image -->
+            <div class="blog-img">
+                <img src="{{ blog.image.url }}" class="img-fluid rounded-top w-100" alt="{{ blog.title }}">
+            </div>
+
+            <div class="blog-content rounded-bottom p-4">
+
+                <!-- Date -->
+                <div class="blog-date">
+                    {{ blog.created_at|date:"d M Y" }}
+                </div>
+
+                <!-- Author & Comments -->
+                <div class="blog-comment my-3">
+                    <div class="small">
+                        <span class="fa fa-user text-secondary"></span>
+                        <span class="ms-2">{{ blog.author }}</span>
+                    </div>
+                    <div class="small">
+                        <span class="fa fa-comment-alt text-secondary"></span>
+                        <span class="ms-2">{{ blog.comments_count }} Comments</span>
+                    </div>
+                </div>
+
+                <!-- Title -->
+                <a href="{% url 'main:blog_detail' blog.id %}" class="h4 d-block mb-3 text-secondary">
+                    {{ blog.title }}
+                </a>
+
+                <!-- Description -->
+                <p class="mb-3">
+                    {{ blog.description|safe|truncatewords:20 }}
+                </p>
+
+                <!-- Read More -->
+                <a href="{% url 'main:blog_detail' blog.id %}" class="btn btn-secondary rounded-pill">
+                    Read More <i class="fa fa-arrow-right text-white"></i>
+                </a>
+
+            </div>
+        </div>
+
+    </div>
+    {% endfor %}
+
+</div>
+            </div>
+        </div>
+        <!-- Blog End -->
+
+     
+
+<!-- Testimonial Start -->
+<div class="container-fluid testimonial pb-5">
+    <div class="container pb-5">
+        <div class="text-center mx-auto pb-5 wow fadeInUp" data-wow-delay="0.1s" style="max-width: 800px;">
+            <h1 class="display-5 text-capitalize mb-3">Our Clients Reviews</h1>
+            <p class="mb-0">Hear what our clients have to say about us!</p>
+        </div>
+
+        <div class="owl-carousel testimonial-carousel wow fadeInUp" data-wow-delay="0.1s">
+            {% for testimonial in testimonials %}
+            <div class="testimonial-item">
+                <div class="testimonial-quote">
+                    <i class="fa fa-quote-right fa-2x"></i>
+                </div>
+
+                <div class="testimonial-inner p-4 d-flex">
+                    <img src="{{ testimonial.image.url }}" class="img-fluid" alt="{{ testimonial.name }}">
+                    <div class="ms-4">
+                        <h4>{{ testimonial.name }}</h4>
+                        <div class="d-flex text-secondary">
+    {% for i in testimonial.full_stars %}
+        <i class="fas fa-star"></i>
+    {% endfor %}
+
+    {% for i in testimonial.empty_stars %}
+        <i class="fas fa-star text-body"></i>
+    {% endfor %}
+</div>
+                    </div>
+                </div>
+
+                <div class="border-top rounded-bottom p-4">
+                    <p class="mb-0">{{ testimonial.message|safe }}</p>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+<!-- Testimonial End -->
+
+
+        {% endblock %}
+
+        

@@ -1,0 +1,207 @@
+{% extends 'dashboard/base.html' %}
+{% load static %}
+
+{% block body %}
+<div class="content-page">
+  <div class="content">
+    <div class="container-fluid">
+
+            {% if messages %}
+  <div class="container mt-3">
+    {% for message in messages %}
+      <div class="alert 
+                  {% if message.tags %}alert-{{ message.tags }}{% else %}alert-info{% endif %} 
+                  alert-dismissible fade show" role="alert">
+        {{ message }}
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+      </div>
+    {% endfor %}
+  </div>
+{% endif %}
+
+      <div class="d-flex justify-content-between align-items-center mb-3">
+        <h4>Cars</h4>
+        <button class="btn btn-success" data-bs-toggle="modal" data-bs-target="#carModal" onclick="resetCarForm()">
+          + Add Car
+        </button>
+      </div>
+
+      <!-- 🔥 TABLE -->
+      <div class="card shadow-sm mb-4">
+        <div class="card-body">
+          <div class="table-responsive">
+          <table class="table table-bordered table-hover align-middle">
+            <thead class="table-light">
+              <tr>
+                <th>SN</th>
+                <th>Name</th>
+                <th>Image</th>
+                <th>Price/Day</th>
+                <th>Seats</th>
+                <th>Transmission</th>
+                <th>Fuel</th>
+                <th>Year</th>
+                <th>Mileage</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for car in cars %}
+              <tr>
+                <td>{{ forloop.counter }}</td>
+                <td>{{ car.name }}</td>
+                <td>
+                  {% if car.image %}
+                    <img src="{{ car.image.url }}" width="70">
+                  {% endif %}
+                </td>
+                <td>{{ car.price_per_day }}</td>
+                <td>{{ car.seats }}</td>
+                <td>{{ car.transmission }}</td>
+                <td>{{ car.fuel_type }}</td>
+                <td>{{ car.year }}</td>
+                <td>{{ car.mileage }}</td>
+                <td>
+                  <!-- EDIT BUTTON -->
+                  <button class="btn btn-sm btn-primary"
+                    onclick="editCar(
+                      '{{ car.id }}',
+                      '{{ car.name|escapejs }}',
+                      '{{ car.review }}',
+                      '{{ car.price_per_day }}',
+                      '{{ car.seats }}',
+                      '{{ car.transmission }}',
+                      '{{ car.fuel_type|escapejs }}',
+                      '{{ car.year }}',
+                      '{{ car.mileage|escapejs }}',
+                      '{{ car.order }}'
+                    )">
+                    Edit
+                  </button>
+
+                  <!-- DELETE -->
+                  <a href="{% url 'customDashboard:car_delete' car.id %}" class="btn btn-sm btn-danger" onclick="return confirm('Delete this car?')">
+                    Delete
+                  </a>
+                </td>
+              </tr>
+              {% empty %}
+              <tr>
+                <td colspan="10" class="text-center">No Cars Found</td>
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- 🔥 MODAL (CREATE / UPDATE CAR) -->
+<div class="modal fade" id="carModal" tabindex="-1" aria-labelledby="carModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-lg">
+    <div class="modal-content">
+      <div class="modal-header bg-primary text-white">
+        <h5 class="modal-title" id="carModalLabel">Add Car</h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        <form method="POST" enctype="multipart/form-data">
+          {% csrf_token %}
+          <input type="hidden" name="car_id" id="car_id">
+
+          <div class="mb-3">
+            <label for="id_name" class="form-label">Car Name</label>
+            {{ form.name }}
+          </div>
+
+          <div class="mb-3">
+            <label for="id_image" class="form-label">Car Image</label>
+            {{ form.image }}
+          </div>
+
+          <div class="mb-3">
+            <label for="id_review" class="form-label">Review</label>
+            {{ form.review }}
+          </div>
+
+          <div class="mb-3">
+            <label for="id_price_per_day" class="form-label">Price per Day</label>
+            {{ form.price_per_day }}
+          </div>
+
+          <div class="mb-3">
+            <label for="id_seats" class="form-label">Seats</label>
+            {{ form.seats }}
+          </div>
+
+          <div class="mb-3">
+            <label for="id_transmission" class="form-label">Transmission</label>
+            {{ form.transmission }}
+          </div>
+
+          <div class="mb-3">
+            <label for="id_fuel_type" class="form-label">Fuel Type</label>
+            {{ form.fuel_type }}
+          </div>
+
+          <div class="mb-3">
+            <label for="id_year" class="form-label">Year</label>
+            {{ form.year }}
+          </div>
+
+          <div class="mb-3">
+            <label for="id_mileage" class="form-label">Mileage</label>
+            {{ form.mileage }}
+          </div>
+
+          <div class="mb-3">
+            <label for="id_order" class="form-label">Order</label>
+            {{ form.order }}
+          </div>
+
+          <div class="mt-4 text-end">
+            <button type="submit" name="create" id="submitBtn" class="btn btn-success px-4">Save Car</button>
+            <button type="button" class="btn btn-secondary px-4" data-bs-dismiss="modal">Cancel</button>
+          </div>
+
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 🔥 JS FOR EDIT -->
+<script>
+function editCar(id, name, review, price, seats, transmission, fuel, year, mileage, order) {
+    document.getElementById('car_id').value = id;
+
+    document.getElementById('id_name').value = name;
+    document.getElementById('id_review').value = review;
+    document.getElementById('id_price_per_day').value = price;
+    document.getElementById('id_seats').value = seats;
+    document.getElementById('id_transmission').value = transmission;
+    document.getElementById('id_fuel_type').value = fuel;
+    document.getElementById('id_year').value = year;
+    document.getElementById('id_mileage').value = mileage;
+    document.getElementById('id_order').value = order;
+
+    let btn = document.getElementById('submitBtn');
+    btn.innerText = "Update Car";
+    btn.name = "update";
+
+    // Open modal
+    var carModal = new bootstrap.Modal(document.getElementById('carModal'));
+    carModal.show();
+}
+
+function resetCarForm() {
+    document.getElementById('car_id').value = "";
+    document.getElementById('submitBtn').innerText = "Add Car";
+    document.getElementById('submitBtn').name = "create";
+}
+</script>
+{% endblock %}

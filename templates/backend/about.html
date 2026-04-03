@@ -1,0 +1,233 @@
+{% extends 'dashboard/base.html' %}
+{% load static %}
+
+{% block body %}
+
+
+<div class="content-page">
+  <div class="content">
+    <div class="container-fluid">
+
+      {% if messages %}
+  <div class="container mt-3">
+    {% for message in messages %}
+      <div class="alert 
+                  {% if message.tags %}alert-{{ message.tags }}{% else %}alert-info{% endif %} 
+                  alert-dismissible fade show" role="alert">
+        {{ message }}
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+      </div>
+    {% endfor %}
+  </div>
+{% endif %}
+
+      <div class="d-flex justify-content-between align-items-center mb-3">
+        <h4>About Section</h4>
+        <button class="btn btn-success" data-bs-toggle="modal" data-bs-target="#aboutModal" onclick="resetAboutForm()">
+          + Add About
+        </button>
+      </div>
+
+      <!-- 🔥 TABLE -->
+      <div class="card shadow-sm mb-4">
+        <div class="card-body">
+          <div class="table-responsive">
+          <table class="table table-bordered table-hover align-middle">
+            <thead class="table-light">
+              <tr>
+                <th>SN</th>
+                <th>Title</th>
+                <th>Subtitle</th>
+                <th>Image</th>
+                <th>Founder</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for about in data %}
+              <tr>
+                <td>{{ forloop.counter }}</td>
+                <td>{{ about.title }}</td>
+                <td>{{ about.description|safe|truncatechars:50 }}</td>
+                <td>{{ about.image.url|default_if_none:"No Image" }}</td>
+              
+                <td>{{ about.founder_name }}</td>
+                <td>
+                  <!-- EDIT BUTTON -->
+                  <button class="btn btn-sm btn-primary"
+                    onclick="editAbout(
+                      '{{ about.id }}',
+                      '{{ about.title|escapejs }}',
+                      '{{ about.description|escapejs }}',
+                      '{{ about.mission|escapejs }}',
+                      '{{ about.vision|escapejs }}',
+                      '{{ about.extra_text|escapejs }}',
+                      '{{ about.founder_name|escapejs }}',
+                      '{{ about.founder_position|escapejs }}',
+                      '{{ about.years_of_experience }}'
+                    )">
+                    Edit
+                  </button>
+
+                  <!-- DELETE -->
+                  <a href="{% url 'customDashboard:about_delete' about.id %}" class="btn btn-sm btn-danger" onclick="return confirm('Delete this About section?')">
+                    Delete
+                  </a>
+                </td>
+              </tr>
+              {% empty %}
+              <tr>
+                <td colspan="6" class="text-center">No About Section Found</td>
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- Modal (CREATE / UPDATE ABOUT) -->
+<div class="modal fade" id="aboutModal" tabindex="-1" aria-labelledby="aboutModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-lg">
+    <div class="modal-content">
+      <div class="modal-header bg-primary text-white">
+        <h5 class="modal-title" id="aboutModalLabel">Add About Section</h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        <form method="POST" enctype="multipart/form-data">
+          {% csrf_token %}
+          {{ form.media }}
+          <input type="hidden" name="about_id" id="about_id">
+
+          <div class="mb-3">
+            <label for="id_title" class="form-label">Title</label>
+            {{ form.title }}
+          </div>
+
+          <div class="mb-3">
+            <label for="id_description" class="form-label">Description</label>
+            {{ form.description }}
+          </div>
+
+          <div class="mb-3">
+            <label for="id_image" class="form-label">Main Image</label>
+            {{ form.image }}
+          </div>
+
+          <div class="mb-3">
+            <label for="id_image_1" class="form-label">Extra Image 1</label>
+            {{ form.image_1 }}
+          </div>
+
+          <div class="mb-3">
+            <label for="id_image_2" class="form-label">Extra Image 2</label>
+            {{ form.image_2 }}
+          </div>
+
+          <div class="mb-3">
+            <label for="id_years_of_experience" class="form-label">Years of Experience</label>
+            {{ form.years_of_experience }}
+          </div>
+
+          <div class="mb-3">
+            <label for="id_mission" class="form-label">Mission</label>
+            {{ form.mission }}
+          </div>
+
+          <div class="mb-3">
+            <label for="id_vision" class="form-label">Vision</label>
+            {{ form.vision }}
+          </div>
+
+          <div class="mb-3">
+            <label for="id_extra_text" class="form-label">Extra Text</label>
+            {{ form.extra_text }}
+          </div>
+
+          <div class="mb-3">
+            <label for="id_founder_name" class="form-label">Founder Name</label>
+            {{ form.founder_name }}
+          </div>
+
+          <div class="mb-3">
+            <label for="id_founder_position" class="form-label">Founder Position</label>
+            {{ form.founder_position }}
+          </div>
+
+          <div class="mb-3">
+            <label for="id_founder_image" class="form-label">Founder Image</label>
+            {{ form.founder_image }}
+          </div>
+
+          <div class="mt-4 text-end">
+            <button type="submit" name="create" id="submitBtn" class="btn btn-success px-4">Save About</button>
+            <button type="button" class="btn btn-secondary px-4" data-bs-dismiss="modal">Cancel</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 🔥 JS FOR EDIT -->
+<script>
+function editAbout(id, title, description, mission, vision, extra, founder, position, years) {
+    document.getElementById('about_id').value = id;
+
+    document.getElementById('id_title').value = title;
+
+    if (window.editors && window.editors['id_description']) {
+        window.editors['id_description'].setData(description);
+    }
+    if (window.editors && window.editors['id_mission']) {
+        window.editors['id_mission'].setData(mission);
+    }
+    if (window.editors && window.editors['id_vision']) {
+        window.editors['id_vision'].setData(vision);
+    }
+    if (window.editors && window.editors['id_extra_text']) {
+        window.editors['id_extra_text'].setData(extra);
+    }
+
+    document.getElementById('id_founder_name').value = founder;
+    document.getElementById('id_founder_position').value = position;
+    document.getElementById('id_years_of_experience').value = years;
+
+    let btn = document.getElementById('submitBtn');
+    btn.innerText = "Update About";
+    btn.name = "update";
+
+    // Open modal
+    var aboutModal = new bootstrap.Modal(document.getElementById('aboutModal'));
+    aboutModal.show();
+}
+
+function resetAboutForm() {
+    document.getElementById('about_id').value = "";
+    document.getElementById('submitBtn').innerText = "Save About";
+    document.getElementById('submitBtn').name = "create";
+
+    // Clear CKEditor fields
+    ['id_description', 'id_mission', 'id_vision', 'id_extra_text'].forEach(function(id) {
+        if (window.editors && window.editors[id]) {
+            window.editors[id].setData('');
+        }
+    });
+
+    // Clear normal inputs
+    ['id_title', 'id_founder_name', 'id_founder_position', 'id_years_of_experience'].forEach(function(id) {
+        document.getElementById(id).value = '';
+    });
+
+    // Clear file inputs
+    ['id_image', 'id_image_1', 'id_image_2', 'id_founder_image'].forEach(function(id) {
+        document.getElementById(id).value = '';
+    });
+}
+</script>
+{% endblock %}

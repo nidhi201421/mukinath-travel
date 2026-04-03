@@ -1,0 +1,195 @@
+{% extends 'pages/base.html' %}
+{% load static %}
+{% block content %}
+
+{% if messages %}
+  <div class="container mt-3">
+    {% for message in messages %}
+      <div class="alert 
+                  {% if message.tags %}alert-{{ message.tags }}{% else %}alert-info{% endif %} 
+                  alert-dismissible fade show" role="alert">
+        {{ message }}
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+      </div>
+    {% endfor %}
+  </div>
+{% endif %}
+
+        <!-- Header Start -->
+        <div class="container-fluid bg-breadcrumb">
+            <div class="container text-center py-5" style="max-width: 900px;">
+                <h4 class="text-white display-4 mb-4 wow fadeInDown" data-wow-delay="0.1s">Contact Us</h4>
+                <ol class="breadcrumb d-flex justify-content-center mb-0 wow fadeInDown" data-wow-delay="0.3s">
+                    <li class="breadcrumb-item"><a href="{% url 'main:home' %}">Home</a></li>
+                    <li class="breadcrumb-item"><a href="#">Pages</a></li>
+                    <li class="breadcrumb-item active text-white">Contact</li>
+                </ol>    
+            </div>
+        </div>
+        <!-- Header End -->
+
+        <!-- Contact Start -->
+        <div class="container-fluid contact py-5">
+            <div class="container py-5">
+                <div class="text-center mx-auto pb-5 wow fadeInUp" data-wow-delay="0.1s" style="max-width: 800px;">
+                    <h1 class="display-5 text-capitalize mb-3">Contact Us</h1>
+                    <p class="mb-0">Have questions or feedback? We'd love to hear from you. Fill out the form and we'll get back to you as soon as possible.</p>
+                </div>
+                {% with site=site_settings %}
+
+<div class="row g-5">
+
+    <!-- Address -->
+    <div class="col-md-6 col-lg-6 col-xl-3">
+        <div class="contact-add-item p-4">
+            <div class="contact-icon mb-4">
+                <i class="fas fa-map-marker-alt fa-2x"></i>
+            </div>
+            <div>
+                <h4>Address</h4>
+                <p class="mb-0">{{ site.address }}</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Email -->
+    <div class="col-md-6 col-lg-6 col-xl-3">
+        <div class="contact-add-item p-4">
+            <div class="contact-icon mb-4">
+                <i class="fas fa-envelope fa-2x"></i>
+            </div>
+            <div>
+                <h4>Mail Us</h4>
+                <p class="mb-0">{{ site.email }}</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Phone -->
+    <div class="col-md-6 col-lg-6 col-xl-3">
+        <div class="contact-add-item p-4">
+            <div class="contact-icon mb-4">
+                <i class="fa fa-phone-alt fa-2x"></i>
+            </div>
+            <div>
+                <h4>Telephone</h4>
+                <p class="mb-0">{{ site.phone }}</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Website -->
+    <div class="col-md-6 col-lg-6 col-xl-3">
+        <div class="contact-add-item p-4">
+            <div class="contact-icon mb-4">
+                <i class="fab fa-firefox-browser fa-2x"></i>
+            </div>
+            <div>
+                <h4>{{ site.site_name }}</h4>
+                <p class="mb-0">{{ site.email }}</p>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+{% endwith %}
+            </div>
+        </div>
+
+        <div class="container-fluid bg-contact">
+            <div class="container">
+                <div class="row g-5">
+                    <div class="col-lg-6 wow fadeInUp" data-wow-delay="0.1s">
+                        <h1 class="display-5 text-capitalize mb-3">Get In Touch</h1>
+                        <p class="mb-0">Have questions or feedback? We'd love to hear from you. Fill out the form and we'll get back to you as soon as possible.</p>
+        <form method="POST" action="{% url 'main:contact' %}">
+    {% csrf_token %}
+
+    <div class="row g-4">
+
+        <div class="col-lg-6">
+            <div class="form-floating">
+                <input type="text" name="name" class="form-control" placeholder="Your Name" required>
+                <label>Your Name</label>
+            </div>
+        </div>
+
+        <div class="col-lg-6">
+            <div class="form-floating">
+                <input type="email" name="email" class="form-control" placeholder="Your Email" required>
+                <label>Your Email</label>
+            </div>
+        </div>
+
+        <div class="col-lg-6">
+            <div class="form-floating">
+                <input type="text" name="phone" class="form-control" placeholder="Phone" required>
+                <label>Your Phone</label>
+            </div>
+        </div>
+
+        <div class="col-lg-6">
+            <div class="form-floating">
+                <input type="text" name="subject" class="form-control" placeholder="Subject" required>
+                <label>Subject</label>
+            </div>
+        </div>
+
+        <div class="col-12">
+            <div class="form-floating">
+                <textarea name="message" class="form-control" placeholder="Message" style="height: 160px" required></textarea>
+                <label>Message</label>
+            </div>
+        </div>
+
+        <div class="col-12">
+            <button class="btn btn-light w-100 py-3">Send Message</button>
+        </div>
+
+    </div>
+</form>
+                    </div>
+                    <div class="col-lg-6 wow fadeInUp" data-wow-delay="0.5s">
+                        <iframe class="position-relative rounded w-100 h-100"
+                            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3651.902441419714!2d90.3800623153648!3d23.75090398458886!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3755c7b9bdeebc9%3A0x8e7a9e9b8a7e5c8c!2sDriveEase%20Car%20Rental%20Service%20-%20Best%20Car%20Rental%20in%20Dhaka%20City!5e0!3m2!1sen!2sbd!4v1700000000000"
+                            frameborder="0" style="min-height: 350px; border:0;" allowfullscreen="" aria-hidden="false"
+                            tabindex="0"></iframe>
+                    </div>
+                </div>                  
+                </div>
+            </div>
+        </div>
+
+
+        <div class="container-fluid contact py-5">
+    <div class="container py-5">
+        <div class="text-center mx-auto pb-5 wow fadeInUp" data-wow-delay="0.1s" style="max-width: 800px;">
+            <h1 class="display-5 text-capitalize mb-3">Our Branches</h1>
+            <p class="mb-0">Visit one of our branches to experience our services firsthand. We have locations throughout the city for your convenience.</p>
+        </div>
+
+        <div class="row">
+            {% for branch in branches %}
+            <div class="col-md-4 mb-4">
+                <div class="bg-white rounded p-4 h-100 shadow-sm">
+                    <h4 class="mb-3">{{ branch.name }}</h4>
+
+                    <div class="d-flex align-items-center mb-2">
+                        <i class="fas fa-map-marker-alt text-secondary me-2"></i>
+                        <p class="mb-0">{{ branch.address }}</p>
+                    </div>
+
+                    <div class="d-flex align-items-center">
+                        <i class="fa fa-phone-alt text-secondary me-2"></i>
+                        <p class="mb-0">{{ branch.phone }}</p>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+        <!-- Contact End -->
+
+        {% endblock %}

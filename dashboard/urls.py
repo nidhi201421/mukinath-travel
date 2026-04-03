@@ -21,7 +21,11 @@ from django.conf.urls.static import static
 
 urlpatterns = [
     path('admin/', admin.site.urls),
-    path('', include("customDashboard.urls")),
+    #CKEditor
+    path("ckeditor5/", include('django_ckeditor_5.urls')),
+    path('', include('main.urls')),
+    path('dashboard/', include("customDashboard.urls")),
+    
 ]
 
 if settings.DEBUG:

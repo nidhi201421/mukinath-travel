@@ -1,0 +1,152 @@
+{% extends 'pages/base.html' %}
+{% load static %}
+{% block content %}
+
+        <!-- Header Start -->
+        <div class="container-fluid bg-breadcrumb">
+            <div class="container text-center py-5" style="max-width: 900px;">
+                <h4 class="text-white display-4 mb-4 wow fadeInDown" data-wow-delay="0.1s">Our Cars</h4>
+                <ol class="breadcrumb d-flex justify-content-center mb-0 wow fadeInDown" data-wow-delay="0.3s">
+                    <li class="breadcrumb-item"><a href="{% url 'main:home' %}">Home</a></li>
+                    <li class="breadcrumb-item"><a href="#">Pages</a></li>
+                    <li class="breadcrumb-item active text-white">Categories</li>
+                </ol>    
+            </div>
+        </div>
+        <!-- Header End -->
+
+        <!-- Car categories Start -->
+        <div class="container-fluid categories py-5">
+            <div class="container py-5">
+                <div class="text-center mx-auto pb-5 wow fadeInUp" data-wow-delay="0.1s" style="max-width: 800px;">
+                    <h1 class="display-5 text-capitalize mb-3">Vehicle Categories</h1>
+                    <p class="mb-0">Browse our selection of vehicles across various categories to find the perfect match for your needs.</p>
+                </div>
+
+<div class="categories-carousel owl-carousel wow fadeInUp" data-wow-delay="0.1s">
+
+    {% for car in cars %}
+    <div class="categories-item p-4">
+        <div class="categories-item-inner">
+
+            <!-- Car Image -->
+            <div class="categories-img rounded-top">
+                <img src="{{ car.image.url }}" class="img-fluid w-100 rounded-top" alt="{{ car.name }}">
+            </div>
+
+            <div class="categories-content rounded-bottom p-4">
+
+                <!-- Car Name -->
+                <h4>{{ car.name }}</h4>
+
+                <!-- Review -->
+                <div class="categories-review mb-4">
+                    <div class="me-3">{{ car.review }} Review</div>
+                    <div class="d-flex justify-content-center text-secondary">
+                        {% for i in "12345" %}
+                            {% if forloop.counter <= car.review %}
+                                <i class="fas fa-star"></i>
+                            {% else %}
+                                <i class="fas fa-star text-body"></i>
+                            {% endif %}
+                        {% endfor %}
+                    </div>
+                </div>
+
+                <!-- Price -->
+                <div class="mb-4">
+                    <h4 class="bg-white text-secondary rounded-pill py-2 px-4 mb-0">
+                        Rs {{ car.price_per_day }}/Day
+                    </h4>
+                </div>
+
+                <!-- Features -->
+                <div class="row gy-2 gx-0 text-center mb-4">
+
+                    <div class="col-4 border-end border-white">
+                        <i class="fa fa-users text-dark"></i>
+                        <span class="text-body ms-1">{{ car.seats }} Seat</span>
+                    </div>
+
+                    <div class="col-4 border-end border-white">
+                        <i class="fa fa-car text-dark"></i>
+                        <span class="text-body ms-1">{{ car.transmission }}</span>
+                    </div>
+
+                    <div class="col-4">
+                        <i class="fa fa-gas-pump text-dark"></i>
+                        <span class="text-body ms-1">{{ car.fuel_type }}</span>
+                    </div>
+
+                    <div class="col-4 border-end border-white">
+                        <i class="fa fa-car text-dark"></i>
+                        <span class="text-body ms-1">{{ car.year }}</span>
+                    </div>
+
+                    <div class="col-4 border-end border-white">
+                        <i class="fa fa-cogs text-dark"></i>
+                        <span class="text-body ms-1">{{ car.transmission }}</span>
+                    </div>
+
+                    <div class="col-4">
+                        <i class="fa fa-road text-dark"></i>
+                        <span class="text-body ms-1">{{ car.mileage }}</span>
+                    </div>
+
+                </div>
+
+                <!-- Button -->
+                <button type="button"
+        class="btn btn-secondary rounded-pill d-flex justify-content-center py-3 w-100"
+        data-bs-toggle="modal"
+        data-bs-target="#bookingModal"
+        data-car-id="{{ car.id }}"
+        data-car-name="{{ car.name }}">
+    Book Now
+</button>
+
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+
+</div>
+            </div>
+        </div>
+        <!-- Car categories End -->
+
+        <!-- Car Steps Start -->
+        <div class="container-fluid steps py-5">
+            <div class="container py-5">
+                <div class="text-center mx-auto pb-5 wow fadeInUp" data-wow-delay="0.1s" style="max-width: 800px;">
+                    <h1 class="display-5 text-capitalize text-white mb-3">{{ site_settings.site_name }} Process</h1>
+                    <p class="mb-0 text-white"> Car rental made easy! Follow our simple 3-step process to get on the road in no time. Choose your car, book online, and enjoy your ride!</p>
+                </div>
+                <div class="row g-4">
+                    <div class="col-lg-4 wow fadeInUp" data-wow-delay="0.1s">
+                        <div class="steps-item p-4 mb-4">
+                            <h4>Come In Contact</h4>
+                            <p class="mb-0">Come in contact with us to get more information about our car rental services.</p>
+                            <div class="setps-number">01.</div>
+                        </div>
+                    </div>
+                    <div class="col-lg-4 wow fadeInUp" data-wow-delay="0.3s">
+                        <div class="steps-item p-4 mb-4">
+                            <h4>Choose A Car</h4>
+                            <p class="mb-0">Browse our fleet and select the perfect car for your needs.</p>
+                            <div class="setps-number">02.</div>
+                        </div>
+                    </div>
+                    <div class="col-lg-4 wow fadeInUp" data-wow-delay="0.5s">
+                        <div class="steps-item p-4 mb-4">
+                            <h4>Enjoy Driving</h4>
+                            <p class="mb-0">Sit back, relax, and enjoy your journey with our reliable and comfortable vehicles.</p>
+                            <div class="setps-number">03.</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Car Steps End -->
+
+        {% endblock %}

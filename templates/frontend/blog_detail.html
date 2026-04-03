@@ -1,0 +1,100 @@
+{% extends "pages/base.html" %}
+{% load static %}
+
+{% block content %}
+
+<!-- Hero / Banner -->
+<div class="container-fluid bg-breadcrumb"
+     style="background: url('{{ blog.image.url }}') center center / cover no-repeat;">
+    
+    <div class="container text-center py-5" style="max-width: 900px;">
+        <h4 class="text-white display-5 mb-3">{{ blog.title }}</h4>
+        <p class="text-white">
+            By {{ blog.author }} | {{ blog.created_at|date:"F d, Y" }}
+        </p>
+    </div>
+</div>
+
+<!-- Blog Detail Start -->
+<div class="container py-5">
+    <div class="row g-5">
+
+        <!-- Main Blog Content -->
+        <div class="col-lg-8">
+
+            <!-- Blog Image -->
+            <div class="mb-4">
+                <img src="{{ blog.image.url }}" class="img-fluid rounded w-100" alt="{{ blog.title }}">
+            </div>
+
+            <!-- Blog Meta -->
+            <div class="mb-3">
+                <span class="text-muted">
+                    <i class="fa fa-user me-1"></i> {{ blog.author }}
+                </span>
+                <span class="text-muted ms-3">
+                    <i class="fa fa-calendar me-1"></i> {{ blog.created_at|date:"M d, Y" }}
+                </span>
+                <span class="text-muted ms-3">
+                    <i class="fa fa-comments me-1"></i> {{ blog.comments_count }} Comments
+                </span>
+            </div>
+
+            <!-- Blog Title -->
+            <h2 class="mb-4">{{ blog.title }}</h2>
+
+            <!-- Blog Description -->
+            <p class="mb-4">
+                {{ blog.description|safe }}
+            </p>
+
+        </div>
+
+        <!-- Sidebar -->
+        <div class="col-lg-4">
+
+            <!-- Related Blogs -->
+            <div class="bg-light rounded p-4 mb-4 text-center">
+    <h5>Related Blogs</h5>
+
+    {% for rblog in related_blogs %}
+    <div class="d-flex align-items-center mb-3">
+
+        <!-- Image -->
+        <img src="{{ rblog.image.url }}"
+             class="rounded me-3"
+             style="width: 70px; height: 70px; object-fit: cover;">
+
+        <!-- Content -->
+        <div>
+            <a href="{% url 'main:blog_detail' rblog.id %}" class="text-dark fw-bold">
+                {{ rblog.title|truncatechars:40 }}
+            </a>
+            <br>
+            <small class="text-muted">
+                {{ rblog.created_at|date:"M d, Y" }}
+            </small>
+        </div>
+
+    </div>
+    {% empty %}
+    <p class="text-muted">No related blogs found.</p>
+    {% endfor %}
+
+</div>
+
+            <!-- Back Button -->
+            <div class="text-center">
+                <a href="{% url 'main:blog_page' %}" class="btn btn-secondary rounded-pill px-4">
+                    ← Back to Blog
+                </a>
+            </div>
+
+        </div>
+
+    </div>
+</div>
+
+<!-- Blog Detail End -->
+
+{% endblock %}

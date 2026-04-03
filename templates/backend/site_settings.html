@@ -1,0 +1,136 @@
+{% extends 'dashboard/base.html' %}
+{% load static %}
+
+{% block body %}
+<div class="content-page">
+  <div class="content">
+    <div class="container-fluid">
+
+
+            {% if messages %}
+  <div class="container mt-3">
+    {% for message in messages %}
+      <div class="alert 
+                  {% if message.tags %}alert-{{ message.tags }}{% else %}alert-info{% endif %} 
+                  alert-dismissible fade show" role="alert">
+        {{ message }}
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+      </div>
+    {% endfor %}
+  </div>
+{% endif %}
+
+      <div class="d-flex justify-content-between align-items-center mb-3">
+        <h4>Site Settings</h4>
+        <button class="btn btn-success" data-bs-toggle="modal" data-bs-target="#siteSettingModal" onclick="resetSiteSettingForm()">
+          + Edit Settings
+        </button>
+      </div>
+
+      <!-- TABLE -->
+      <div class="card shadow-sm mb-4">
+        <div class="card-body">
+          <div class="table-responsive">
+          <table class="table table-bordered table-hover align-middle">
+            <thead class="table-light">
+              <tr>
+                <th>#</th>
+                <th>Site Name</th>
+                <th>Logo</th>
+                <th>Phone</th>
+                <th>Email</th>
+                <th>Address</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for setting in settings %}
+              <tr>
+                <td>{{ forloop.counter }}</td>
+                <td>{{ setting.site_name }}</td>
+                <td>
+                  {% if setting.logo %}
+                    <img src="{{ setting.logo.url }}" width="70">
+                  {% endif %}
+                </td>
+                <td>{{ setting.phone }}</td>
+                <td>{{ setting.email }}</td>
+                <td>{{ setting.address|truncatechars:50 }}</td>
+                <td>
+                  <button class="btn btn-sm btn-primary" data-bs-toggle="modal" data-bs-target="#siteSettingModal">
+            Edit
+        </button>
+                    
+                    <a href="{% url 'customDashboard:site_delete' setting.id %}" class="btn btn-sm btn-danger" onclick="return confirm('Delete this site setting?')">Delete</a>
+                </td>
+              </tr>
+              {% empty %}
+              <tr><td colspan="12" class="text-center">No Site Settings Found</td></tr>
+              {% endfor %}
+            </tbody>
+          </table>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- MODAL -->
+<div class="modal fade" id="siteSettingModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-lg">
+    <div class="modal-content">
+      <div class="modal-header bg-primary text-white">
+        <h5 class="modal-title">Edit Site Settings</h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <form method="POST" enctype="multipart/form-data">
+          {% csrf_token %}
+          <input type="hidden" name="setting_id" value="{{ settings.0.id }}">
+
+          <div class="mb-3"><label class="form-label">Site Name</label>{{ form.site_name }}</div>
+          <div class="mb-3"><label class="form-label">Logo</label>{{ form.logo }}</div>
+          <div class="mb-3"><label class="form-label">Phone</label>{{ form.phone }}</div>
+          <div class="mb-3"><label class="form-label">Email</label>{{ form.email }}</div>
+          <div class="mb-3"><label class="form-label">Address</label>{{ form.address }}</div>
+          <div class="mb-3"><label class="form-label">Facebook</label>{{ form.facebook }}</div>
+          <div class="mb-3"><label class="form-label">Instagram</label>{{ form.instagram }}</div>
+          <div class="mb-3"><label class="form-label">Twitter</label>{{ form.twitter }}</div>
+          <div class="mb-3"><label class="form-label">LinkedIn</label>{{ form.linkedin }}</div>
+          <div class="mb-3"><label class="form-label">Google Map Embed</label>{{ form.google_map_embed }}</div>
+
+          <div class="mt-4 text-end">
+            <button type="submit" class="btn btn-success px-4">Save</button>
+            <button type="button" class="btn btn-secondary px-4" data-bs-dismiss="modal">Cancel</button>
+          </div>
+
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+function editSiteSetting(id, site_name, phone, email, address, fb, insta, twitter, linkedin, map) {
+    document.getElementById('setting_id').value = id;
+    document.getElementById('id_site_name').value = site_name;
+    document.getElementById('id_phone').value = phone;
+    document.getElementById('id_email').value = email;
+    document.getElementById('id_address').value = address;
+    document.getElementById('id_facebook').value = fb;
+    document.getElementById('id_instagram').value = insta;
+    document.getElementById('id_twitter').value = twitter;
+    document.getElementById('id_linkedin').value = linkedin;
+    document.getElementById('id_google_map_embed').value = map;
+
+    document.getElementById('submitBtn').innerText = "Update";
+}
+function resetSiteSettingForm() {
+    document.getElementById('setting_id').value = "";
+    document.getElementById('submitBtn').innerText = "Save";
+}
+</script>
+
+{% endblock %}

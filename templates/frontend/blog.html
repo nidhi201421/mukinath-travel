@@ -1,0 +1,115 @@
+{% extends 'pages/base.html' %}
+{% load static %}
+{% block content %}
+
+        <!-- Header Start -->
+        <div class="container-fluid bg-breadcrumb">
+            <div class="container text-center py-5" style="max-width: 900px;">
+                <h4 class="text-white display-4 mb-4 wow fadeInDown" data-wow-delay="0.1s">Our Blog & News</h4>
+                <ol class="breadcrumb d-flex justify-content-center mb-0 wow fadeInDown" data-wow-delay="0.3s">
+                    <li class="breadcrumb-item"><a href="{% url 'main:home' %}">Home</a></li>
+                    <li class="breadcrumb-item"><a href="#">Pages</a></li>
+                    <li class="breadcrumb-item active text-white">Blog & News</li>
+                </ol>    
+            </div>
+        </div>
+        <!-- Header End -->
+
+        <!-- Blog Start -->
+        <div class="container-fluid blog py-5">
+            <div class="container py-5">
+                <div class="text-center mx-auto pb-5 wow fadeInUp" data-wow-delay="0.1s" style="max-width: 800px;">
+                    <h1 class="display-5 text-capitalize mb-3">Blog & News</h1>
+                    <p Stay updated with the latest news, tips, and insights from the world of car rentals through our informative blog posts.></p>
+                </div>
+                <div class="row g-4 ">
+
+    {% for blog in blogs %}
+    <div class="col-lg-4 d-flex wow fadeInUp" data-wow-delay="0.1s">
+
+        <div class="blog-item">
+
+            <!-- Image -->
+            <div class="blog-img">
+                <img src="{{ blog.image.url }}" class="img-fluid rounded-top w-100" alt="{{ blog.title }}">
+            </div>
+
+            <div class="blog-content rounded-bottom p-4">
+
+                <!-- Date -->
+                <div class="blog-date">
+                    {{ blog.created_at|date:"d M Y" }}
+                </div>
+
+                <!-- Author & Comments -->
+                <div class="blog-comment my-3">
+                    <div class="small">
+                        <span class="fa fa-user text-secondary"></span>
+                        <span class="ms-2">{{ blog.author }}</span>
+                    </div>
+                    <div class="small">
+                        <span class="fa fa-comment-alt text-secondary"></span>
+                        <span class="ms-2">{{ blog.comments_count }} Comments</span>
+                    </div>
+                </div>
+
+                <!-- Title -->
+                <a href="{% url 'main:blog_detail' blog.id %}" class="h4 d-block mb-3 text-secondary">
+                    {{ blog.title }}
+                </a>
+
+                <!-- Description -->
+                <p class="mb-3">
+                    {{ blog.description|safe|truncatewords:20 }}
+                </p>
+
+                <!-- Read More -->
+                <a href="{% url 'main:blog_detail' blog.id %}" class="btn btn-secondary rounded-pill">
+                    Read More <i class="fa fa-arrow-right text-white"></i>
+                </a>
+
+            </div>
+        </div>
+
+    </div>
+    {% endfor %}
+
+</div>
+            </div>
+        </div>
+        <!-- Blog End -->
+
+        <!-- Fact Counter -->
+        <div class="container-fluid counter py-5">
+            <div class="container py-5">
+                <div class="row g-5">
+    {% for counter in counters %}
+    <div class="col-md-6 col-lg-6 col-xl-3 wow fadeInUp">
+
+        <div class="counter-item text-center">
+
+            <div class="counter-item-icon mx-auto">
+                <i class="{{ counter.icon_class }} fa-2x"></i>
+            </div>
+
+            <div class="counter-counting my-3">
+                <span class="text-white fs-2 fw-bold" data-toggle="counter-up">
+                    {{ counter.count }}
+                </span>
+                <span class="h1 fw-bold text-white">
+                    {{ counter.suffix }}
+                </span>
+            </div>
+
+            <h4 class="text-white mb-0">{{ counter.title }}</h4>
+
+        </div>
+
+    </div>
+    {% endfor %}
+</div>
+            </div>
+        </div>
+        <!-- Fact Counter -->
+
+        {% endblock %}

@@ -1,0 +1,74 @@
+{% extends "pages/base.html" %}
+{% load static %}
+
+{% block content %}
+
+{% if messages %}
+  <div class="container mt-3">
+    {% for message in messages %}
+      <div class="alert 
+                  {% if message.tags %}alert-{{ message.tags }}{% else %}alert-info{% endif %} 
+                  alert-dismissible fade show" role="alert">
+        {{ message }}
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+      </div>
+    {% endfor %}
+  </div>
+{% endif %}
+
+<!-- Hero Section -->
+<div class="container-fluid bg-breadcrumb"
+     style="background: url('{{ package.image.url }}') center center / cover no-repeat;">
+    
+    <div class="container text-center py-5">
+        <h1 class="text-white display-4">{{ package.name }}</h1>
+    </div>
+</div>
+
+<!-- Package Detail Start -->
+<div class="container py-5">
+    <div class="row g-5">
+
+        <!-- Image -->
+        <div class="col-lg-6">
+            <img src="{{ package.image.url }}" class="img-fluid rounded w-100" alt="{{ package.name }}">
+        </div>
+
+        <!-- Content -->
+        <div class="col-lg-6">
+
+            <h2 class="mb-3">{{ package.name }}</h2>
+
+            <!-- Price -->
+            <h3 class="text-secondary mb-4">
+                Rs. {{ package.price }}
+            </h3>
+
+            <!-- Description -->
+            <p class="mb-4">
+                {{ package.description|safe|truncatewords:50 }}
+            </p>
+
+            <!-- Features (optional static UI) -->
+            <ul class="mb-4">
+                <li>✔ Comfortable Ride</li>
+                <li>✔ Affordable Pricing</li>
+                <li>✔ 24/7 Support</li>
+                <li>✔ Easy Booking</li>
+            </ul>
+
+            <!-- Button -->
+            <button type="button"
+        class="btn btn-secondary rounded-pill d-flex justify-content-center py-3 w-100"
+        data-bs-toggle="modal"
+        data-bs-target="#bookingModal">
+                Book This Package
+        </button>
+
+        </div>
+
+    </div>
+</div>
+<!-- Package Detail End -->
+
+{% endblock %}

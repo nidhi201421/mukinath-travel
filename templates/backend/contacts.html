@@ -1,0 +1,97 @@
+{% extends 'dashboard/base.html' %}
+{% load static %}
+
+{% block body %}
+<div class="content-page">
+  <div class="content">
+    <div class="container-fluid">
+
+      <h4 class="mb-3">Contact Messages</h4>
+
+      <!-- TABLE -->
+      <div class="card shadow-sm">
+        <div class="card-body">
+          <div class="table-responsive">
+          <table class="table table-bordered table-hover align-middle">
+            <thead class="table-light">
+              <tr>
+                <th>SN</th>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Phone</th>
+                <th>Subject</th>
+                <th>Message</th>
+                <th>Created At</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+<tbody>
+  {% for msg in messages %}
+  <tr>
+    <td>{{ forloop.counter }}</td>
+    <td>{{ msg.name }}</td>
+    <td>{{ msg.email }}</td>
+    <td>{{ msg.phone }}</td>
+    <td>{{ msg.subject }}</td>
+    <td>{{ msg.message|truncatechars:50 }}</td>
+    <td>{{ msg.created_at }}</td>
+    <td>
+      <a href="#"
+         class="btn btn-sm btn-info"
+         data-bs-toggle="modal"
+         data-bs-target="#viewModal{{ msg.id }}">
+         View
+      </a>
+
+      <a href="{% url 'customDashboard:contact_delete' msg.id %}"
+         class="btn btn-sm btn-danger"
+         onclick="return confirm('Delete this message?')">
+         Delete
+      </a>
+    </td>
+  </tr>
+
+  <!-- ✅ MODAL (MUST BE INSIDE LOOP) -->
+  <div class="modal fade" id="viewModal{{ msg.id }}" tabindex="-1">
+    <div class="modal-dialog">
+      <div class="modal-content">
+
+        <div class="modal-header">
+          <h5 class="modal-title">Message Details</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+
+        <div class="modal-body">
+          <p><strong>Name:</strong> {{ msg.name }}</p>
+          <p><strong>Email:</strong> {{ msg.email }}</p>
+          <p><strong>Phone:</strong> {{ msg.phone }}</p>
+          <p><strong>Subject:</strong> {{ msg.subject }}</p>
+          <p><strong>Message:</strong></p>
+          <p>{{ msg.message }}</p>
+          <p><strong>Created At:</strong> {{ msg.created_at }}</p>
+        </div>
+
+        <div class="modal-footer">
+          <button class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  {% empty %}
+  <tr>
+    <td colspan="8" class="text-center">No Messages Found</td>
+  </tr>
+  {% endfor %}
+</tbody>
+          </table>
+          </div>
+        </div>
+      </div>
+
+      
+    </div>
+  </div>
+</div>
+{% endblock %}

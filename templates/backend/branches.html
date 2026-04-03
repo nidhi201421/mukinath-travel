@@ -1,0 +1,132 @@
+{% extends 'dashboard/base.html' %}
+{% load static %}
+
+{% block body %}
+<div class="content-page">
+  <div class="content">
+    <div class="container-fluid">
+
+            {% if messages %}
+  <div class="container mt-3">
+    {% for message in messages %}
+      <div class="alert 
+                  {% if message.tags %}alert-{{ message.tags }}{% else %}alert-info{% endif %} 
+                  alert-dismissible fade show" role="alert">
+        {{ message }}
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+      </div>
+    {% endfor %}
+  </div>
+{% endif %}
+
+      <div class="d-flex justify-content-between align-items-center mb-3">
+        <h4>Branches</h4>
+        <button class="btn btn-success" data-bs-toggle="modal" data-bs-target="#branchModal" onclick="resetBranchForm()">
+          + Add Branch
+        </button>
+      </div>
+
+      <!-- TABLE -->
+      <div class="card shadow-sm mb-4">
+        <div class="card-body">
+          <div class="table-responsive">  
+          <table class="table table-bordered table-hover align-middle">
+            <thead class="table-light">
+              <tr>
+                <th>SN</th>
+                <th>Name</th>
+                <th>Address</th>
+                <th>Phone</th>
+                <th>Email</th>
+                <th>Active</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for branch in branches %}
+              <tr>
+                <td>{{ forloop.counter }}</td>
+                <td>{{ branch.name }}</td>
+                <td>{{ branch.address|truncatechars:50 }}</td>
+                <td>{{ branch.phone }}</td>
+                <td>{{ branch.email }}</td>
+                <td>{{ branch.is_active }}</td>
+                <td>
+                  <button class="btn btn-sm btn-primary"
+                    onclick="editBranch(
+                      '{{ branch.id }}',
+                      '{{ branch.name|escapejs }}',
+                      '{{ branch.address|escapejs }}',
+                      '{{ branch.phone|escapejs }}',
+                      '{{ branch.email|escapejs }}',
+                      '{{ branch.is_active }}'
+                    )">Edit</button>
+                  <a href="{% url 'customDashboard:branch_delete' branch.id %}" class="btn btn-sm btn-danger" onclick="return confirm('Delete this branch?')">Delete</a>
+                </td>
+              </tr>
+              {% empty %}
+              <tr><td colspan="7" class="text-center">No Branches Found</td></tr>
+              {% endfor %}
+            </tbody>
+          </table>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- MODAL -->
+<div class="modal fade" id="branchModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-lg">
+    <div class="modal-content">
+      <div class="modal-header bg-primary text-white">
+        <h5 class="modal-title">Add Branch</h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <form method="POST">
+          {% csrf_token %}
+          <input type="hidden" name="branch_id" id="branch_id">
+
+          <div class="mb-3"><label class="form-label">Name</label>{{ form.name }}</div>
+          <div class="mb-3"><label class="form-label">Address</label>{{ form.address }}</div>
+          <div class="mb-3"><label class="form-label">Phone</label>{{ form.phone }}</div>
+          <div class="mb-3"><label class="form-label">Email</label>{{ form.email }}</div>
+          <div class="mb-3"><label class="form-label">Is Active</label>{{ form.is_active }}</div>
+
+          <div class="mt-4 text-end">
+            <button type="submit" name="create" id="submitBtn" class="btn btn-success px-4">Save Branch</button>
+            <button type="button" class="btn btn-secondary px-4" data-bs-dismiss="modal">Cancel</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- JS -->
+<script>
+function editBranch(id, name, address, phone, email, is_active) {
+    document.getElementById('branch_id').value = id;
+    document.getElementById('id_name').value = name;
+    document.getElementById('id_address').value = address;
+    document.getElementById('id_phone').value = phone;
+    document.getElementById('id_email').value = email;
+    document.getElementById('id_is_active').checked = (is_active == 'True' || is_active === true);
+
+    let btn = document.getElementById('submitBtn');
+    btn.innerText = "Update Branch";
+    btn.name = "update";
+
+    new bootstrap.Modal(document.getElementById('branchModal')).show();
+}
+
+function resetBranchForm() {
+    document.getElementById('branch_id').value = "";
+    document.getElementById('submitBtn').innerText = "Add Branch";
+    document.getElementById('submitBtn').name = "create";
+}
+</script>
+{% endblock %}

@@ -6,7 +6,7 @@
 
 <head>
         <meta charset="utf-8" />
-        <title> Legend Nepal
+        <title> Mukinath Travel Agency - Admin Dashboard
             {% block title %}
 
             {% endblock %}
@@ -21,7 +21,7 @@
         <link href="{% static 'dashboard/app/assets/vendor/datatables.net-responsive-bs5/css/responsive.bootstrap5.min.css'%}" rel="stylesheet" type="text/css" />
      
         <!-- App favicon -->
-        <link rel="shortcut icon" href="../../../static/images/Logo_SVG1.svg">
+        <link rel="shortcut icon" href="../../../static/images/logo.jpeg">
 
         <!-- Daterangepicker css -->
         <link rel="stylesheet" href="{% static 'dashboard/app/assets/vendor/daterangepicker/daterangepicker.css'%}">
@@ -89,25 +89,25 @@
                         <!-- Topbar Brand Logo -->
                         <div class="logo-topbar">
                             <!-- Logo light -->
-                            <a href="{% url 'createHeroSection' %}" class="logo-light">
+                            <a href="{% url 'customDashboard:site_list' %}" class="logo-light">
                                 <span class="logo-lg">
-                                    {% comment %} <img src="../../../static/images/Logo_SVG1.svg" alt="logo"> {% endcomment %}
+                                    <img src="{% static 'images/logo.jpeg' %}" alt="logo">
                                     <h1> Jr Brothers Group of Companies</h1>
                                 </span>
                                 <span class="logo-sm">
-                                    {% comment %} <img src="../../../static/images/Logo_SVG1.svg" alt="small logo"> {% endcomment %}
+                                    <img src="{% static 'images/logo.jpeg' %}" alt="small logo">
                                     <h1>Jr Brothers Group of Companies</h1>
                                 </span>
                             </a>
 
                             <!-- Logo Dark -->
-                            <a href="{% url 'createHeroSection' %}" class="logo-dark">
+                            <a href="{% url 'customDashboard:site_list' %}" class="logo-dark">
                                 <span class="logo-lg">
-                                    {% comment %} <img src="../../../static/images/Logo_SVG1.svg" alt="dark logo"> {% endcomment %}
+                                    <img src="{% static 'images/logo.jpeg' %}" alt="dark logo">
                                     <h1>Jr Brothers Group of Companies</h1>
                                 </span>
                                 <span class="logo-sm">
-                                    <img src="../../../static/images/Logo_SVG1.svg" alt="small logo" style="height:50px;">
+                                    <img src="{% static 'images/logo.jpeg' %}" alt="small logo" style="height:50px;">
                                     {% comment %} <h1> Legend Nepal</h1> {% endcomment %}
                                 </span>
                             </a>
@@ -184,19 +184,19 @@
                                
 
                                 <!-- item-->
-                                <a href="{% url 'viewProfile' %}" class="dropdown-item">
+                                <a href="{% url 'customDashboard:viewProfile' %}" class="dropdown-item">
                                     <i class="mdi mdi-account-outline me-1"></i>
                                     <span>Profile</span>
                                 </a>
                                 <!-- item: Change Password -->
-                                <a href="{% url 'changePassword' %}" class="dropdown-item">
+                                <a href="{% url 'customDashboard:changePassword' %}" class="dropdown-item">
                                     <i class="mdi mdi-lock-reset me-1"></i>
                                     <span>Change Password</span> 
                                 </a>
 
 
                                 <!-- item-->
-                                <a href="{% url 'logout' %}" class="dropdown-item">
+                                <a href="{% url 'customDashboard:logout' %}" class="dropdown-item">
                                     <i class="mdi mdi-logout me-1"></i>
                                     <span>Logout</span>
                                 </a>
@@ -213,28 +213,28 @@
    <div class="leftside-menu">
 
     <!-- Brand Logo Light -->
-    <a href="{% url 'createHeroSection' %}" class="logo logo-light">
+    <a href="{% url 'customDashboard:site_list' %}" class="logo logo-light">
         <span class="logo-lg">
-            <h3 class="text-success p-2 text-bold" style="font-family: times-new-roman;"><img src="../../../static/images/Logo_SVG1.svg" class="pe-1" style="height:40px; ">Legend Nepal</h3>
+            <h3 class="text-success p-2 text-bold" style="font-family: times-new-roman;"><img src="{% static 'images/logo.jpeg' %}" class="pe-1" style="height:40px; ">Mukinath Travel Agency</h3>
             {% comment %} <img src="{% static 'dashboard/app/assets/images/logo.png'%}" style="width: 80%;
             height: 80px;" alt="logo"> {% endcomment %}
         </span>
         <span class="logo-sm">
             {% comment %} <img src="{% static 'dashboard/app/assets/images/logo.png'%}" class="img-fluid" alt="small logo"> {% endcomment %}
-            <img src="../../../static/images/Logo_SVG1.svg">
+            <img src="{% static 'images/logo.jpeg' %}" alt="small logo" style="height:50px;">
         </span>
     </a>
 
     <!-- Brand Logo Dark -->
-    <a href="{% url 'createHeroSection' %}" class="logo logo-dark">
+    <a href="{% url 'customDashboard:site_list' %}" class="logo logo-dark">
         <span class="logo-lg">
             {% comment %} <img src="{% static 'dashboard/app/assets/images/logo-sm.png'%}"  style="width: 100%;
             height: 100px;" alt="small logo"> {% endcomment %}
-            <img src="../../../static/images/Logo_SVG1.svg">        </span>
+            <img src="{% static 'images/logo.jpeg' %}" alt="small logo" style="height:50px;">        </span>
         <span class="logo-sm">
             {% comment %} <img src="{% static 'dashboard/app/assets/images/logo-sm.png'%}"  style="width: 100%;
             height: 100px;" alt="small logo"> {% endcomment %}
-            <img src="../../../static/images/Logo_SVG1.svg">        </span>
+            <img src="{% static 'images/logo.jpeg' %}" alt="small logo" style="height:50px;">        </span>
     </a>
 
     <!-- Sidebar Hover Menu Toggle Button -->
@@ -254,96 +254,131 @@
         <!--- Sidemenu -->
         
         <ul class="side-nav">
-            <li class="side-nav-title">Dashboard</li>
-        
-            
-             {% comment %} <li class="side-nav-item">
-                <a class="side-nav-link" data-bs-toggle="collapse" href="#expenditureMenu">
-                    <i class="uil uil-money-withdraw"></i>
-                    <span>Hero Section</span>
-                    <span class="float-end">
-                        <i class="mdi mdi-chevron-down"></i>
-                    </span>
-                </a>
-                <div class="collapse" id="expenditureMenu">
-                    <ul class="side-nav-second-level ps-3">
-                        <li class="side-nav-item">
-                            <a href="{% url 'createHeroSection' %}" class="side-nav-link">
-                                <i class="uil-home-alt"></i>
-                                <span>Home Hero Section</span>
-                            </a>
-                        </li>
-                        <li class="side-nav-item">
-                            <a href="" class="side-nav-link">
-                                <i class="uil uil-apps "></i>
-                                <span> Other Hero Section </span>
-                            </a>
-                        </li>
-                    </ul>
-                </div>
-            </li> {% endcomment %}
-            
-             <li class="side-nav-item">
-                <a href="" class="side-nav-link">
-                    <i class="uil-home-alt"></i>
-                    <span> Hero Section </span>
-                </a>
-            </li>
-            
 
-         
-            <li class="side-nav-item">
-                <a href="" class="side-nav-link">
-                    <i class="uil-home-alt"></i>
-                    <span> About </span>
-                </a>
-            </li>
-            
-            <li class="side-nav-item">
-                <a href="" class="side-nav-link">
-                   <i class="uil uil-parcel"></i>
-                    <span> Brands and Services </span>
-                </a>
-            </li>
-            
-          
+    <li class="side-nav-title">Dashboard</li>
 
-            <li class="side-nav-item">
-                <a href="" class="side-nav-link">
-                    <i class="uil uil-building"></i>
-                    <span> Company Information </span>
-                </a>
-            </li>
+    <!-- HERO -->
+    <li class="side-nav-item">
+        <a href="{% url 'customDashboard:hero_list' %}" class="side-nav-link">
+            <i class="uil uil-home-alt"></i>
+            <span> Hero Section </span>
+        </a>
+    </li>
 
-            <li class="side-nav-item">
-                <a href="" class="side-nav-link">
-                    <i class="uil uil-message"></i>
-                    <span> Enquiry </span>
-                </a>
-            </li>
+    <!-- ABOUT -->
+    <li class="side-nav-item">
+        <a href="{% url 'customDashboard:about_list' %}" class="side-nav-link">
+            <i class="uil uil-info-circle"></i>
+            <span> About Section </span>
+        </a>
+    </li>
 
-            <li class="side-nav-item">
-                <a href="{% url 'logout' %}" class="side-nav-link logout-link">
-                 <i class="uil uil-sign-out-alt "></i>
-                <span>LogOut</span>
-                </a>
-             </li>
+    <!-- SERVICES -->
+    <li class="side-nav-item">
+        <a href="{% url 'customDashboard:service_list' %}" class="side-nav-link">
+            <i class="uil uil-briefcase"></i>
+            <span> Services </span>
+        </a>
+    </li>
 
+    <!-- VEHICLE CATEGORY -->
+    <li class="side-nav-item">
+        <a href="{% url 'customDashboard:category_list' %}" class="side-nav-link">
+            <i class="uil uil-car"></i>
+            <span> Vehicle Category </span>
+        </a>
+    </li>
 
-          
-            
-            
-            
+    <!-- CARS -->
+    <li class="side-nav-item">
+        <a href="{% url 'customDashboard:car_list' %}" class="side-nav-link">
+            <i class="uil uil-car-sideview"></i>
+            <span> Cars </span>
+        </a>
+    </li>
 
-           
-            
-           
-                
-            
-            
-        </ul>
-        
-        <!--- End Sidemenu -->
+    <!-- PACKAGES -->
+    <li class="side-nav-item">
+        <a href="{% url 'customDashboard:package_list' %}" class="side-nav-link">
+            <i class="uil uil-box"></i>
+            <span> Packages </span>
+        </a>
+    </li>
+
+    <!-- BLOG -->
+    <li class="side-nav-item">
+        <a href="{% url 'customDashboard:blog_list' %}" class="side-nav-link">
+            <i class="uil uil-edit"></i>
+            <span> Blog </span>
+        </a>
+    </li>
+
+    <!-- FEATURES -->
+    <li class="side-nav-item">
+        <a href="{% url 'customDashboard:feature_list' %}" class="side-nav-link">
+            <i class="uil uil-star"></i>
+            <span> Features </span>
+        </a>
+    </li>
+
+    <!-- TESTIMONIAL -->
+    <li class="side-nav-item">
+        <a href="{% url 'customDashboard:testimonial_list' %}" class="side-nav-link">
+            <i class="uil uil-comment-alt"></i>
+            <span> Testimonials </span>
+        </a>
+    </li>
+
+    <!-- COUNTER -->
+    <li class="side-nav-item">
+        <a href="{% url 'customDashboard:counter_list' %}" class="side-nav-link">
+            <i class="uil uil-chart"></i>
+            <span> Counters </span>
+        </a>
+    </li>
+
+    <!-- BOOKING -->
+    <li class="side-nav-item">
+        <a href="{% url 'customDashboard:booking_list' %}" class="side-nav-link">
+            <i class="uil uil-calendar-alt"></i>
+            <span> Bookings </span>
+        </a>
+    </li>
+
+    <!-- CONTACT -->
+    <li class="side-nav-item">
+        <a href="{% url 'customDashboard:contact_list' %}" class="side-nav-link">
+            <i class="uil uil-envelope"></i>
+            <span> Contact Messages </span>
+        </a>
+    </li>
+
+    <!-- BRANCH -->
+    <li class="side-nav-item">
+        <a href="{% url 'customDashboard:branch_list' %}" class="side-nav-link">
+            <i class="uil uil-building"></i>
+            <span> Branch </span>
+        </a>
+    </li>
+
+    <!-- SITE SETTINGS -->
+    <li class="side-nav-item">
+        <a href="{% url 'customDashboard:site_list' %}" class="side-nav-link">
+            <i class="uil uil-setting"></i>
+            <span> Site Settings </span>
+        </a>
+    </li>
+
+    <!-- LOGOUT -->
+    <li class="side-nav-item">
+        <a href="{% url 'customDashboard:logout' %}" class="side-nav-link logout-link">
+            <i class="uil uil-sign-out-alt"></i>
+            <span> Logout </span>
+        </a>
+    </li>
+
+</ul>
+<!-- End Sidebar -->
 
         <div class="clearfix"></div>
     </div>
@@ -360,7 +395,7 @@
         <div class="container-fluid">
             <div class="row">
                 <div class="col-md-12 text-center">
-                    <script>document.write(new Date().getFullYear())</script> © Legend Nepal
+                    <script>document.write(new Date().getFullYear())</script> © Mukinath Travel Agency
                 </div>
                 
             </div>

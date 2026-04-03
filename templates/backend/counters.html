@@ -1,0 +1,134 @@
+{% extends 'dashboard/base.html' %}
+{% load static %}
+
+{% block body %}
+<div class="content-page">
+  <div class="content">
+    <div class="container-fluid">
+
+            {% if messages %}
+  <div class="container mt-3">
+    {% for message in messages %}
+      <div class="alert 
+                  {% if message.tags %}alert-{{ message.tags }}{% else %}alert-info{% endif %} 
+                  alert-dismissible fade show" role="alert">
+        {{ message }}
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+      </div>
+    {% endfor %}
+  </div>
+{% endif %}
+
+      <div class="d-flex justify-content-between align-items-center mb-3">
+        <h4>Counters</h4>
+        <button class="btn btn-success" data-bs-toggle="modal" data-bs-target="#counterModal" onclick="resetCounterForm()">
+          + Add Counter
+        </button>
+      </div>
+
+      <!-- TABLE -->
+      <div class="card shadow-sm mb-4">
+        <div class="card-body">
+          <div class="table-responsive">
+          <table class="table table-bordered table-hover align-middle">
+            <thead class="table-light">
+              <tr>
+                <th>SN</th>
+                <th>Title</th>
+                <th>Count</th>
+                <th>Icon</th>
+                <th>Suffix</th>
+                <th>Order</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for counter in counters %}
+              <tr>
+                <td>{{ forloop.counter }}</td>
+                <td>{{ counter.title }}</td>
+                <td>{{ counter.count }}</td>
+                <td>{{ counter.icon_class }}</td>
+                <td>{{ counter.suffix }}</td>
+                <td>{{ counter.order }}</td>
+                <td>
+                  <button class="btn btn-sm btn-primary"
+                    onclick="editCounter(
+                      '{{ counter.id }}',
+                      '{{ counter.title|escapejs }}',
+                      '{{ counter.count }}',
+                      '{{ counter.icon_class|escapejs }}',
+                      '{{ counter.suffix|escapejs }}',
+                      '{{ counter.order }}'
+                    )">Edit</button>
+                  <a href="{% url 'customDashboard:counter_delete' counter.id %}" class="btn btn-sm btn-danger" onclick="return confirm('Delete this counter?')">Delete</a>
+                </td>
+              </tr>
+              {% empty %}
+              <tr><td colspan="7" class="text-center">No Counters Found</td></tr>
+              {% endfor %}
+            </tbody>
+          </table>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- MODAL -->
+<div class="modal fade" id="counterModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-lg">
+    <div class="modal-content">
+      <div class="modal-header bg-primary text-white">
+        <h5 class="modal-title">Add Counter</h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <form method="POST">
+          {% csrf_token %}
+          <input type="hidden" name="counter_id" id="counter_id">
+
+          <div class="mb-3"><label class="form-label">Title</label>{{ form.title }}</div>
+          <div class="mb-3"><label class="form-label">Count</label>{{ form.count }}</div>
+          <div class="mb-3"><label class="form-label">Icon Class</label>{{ form.icon_class }}</div>
+          <div class="mb-3"><label class="form-label">Suffix</label>{{ form.suffix }}</div>
+          <div class="mb-3"><label class="form-label">Order</label>{{ form.order }}</div>
+
+          <div class="mt-4 text-end">
+            <button type="submit" name="create" id="submitBtn" class="btn btn-success px-4">Save Counter</button>
+            <button type="button" class="btn btn-secondary px-4" data-bs-dismiss="modal">Cancel</button>
+          </div>
+
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- JS -->
+<script>
+function editCounter(id, title, count, icon, suffix, order) {
+    document.getElementById('counter_id').value = id;
+    document.getElementById('id_title').value = title;
+    document.getElementById('id_count').value = count;
+    document.getElementById('id_icon_class').value = icon;
+    document.getElementById('id_suffix').value = suffix;
+    document.getElementById('id_order').value = order;
+
+    let btn = document.getElementById('submitBtn');
+    btn.innerText = "Update Counter";
+    btn.name = "update";
+
+    new bootstrap.Modal(document.getElementById('counterModal')).show();
+}
+
+function resetCounterForm() {
+    document.getElementById('counter_id').value = "";
+    document.getElementById('submitBtn').innerText = "Add Counter";
+    document.getElementById('submitBtn').name = "create";
+}
+</script>
+
+{% endblock %}
