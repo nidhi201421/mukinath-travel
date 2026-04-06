@@ -200,8 +200,22 @@ function editCar(id, name, review, price, seats, transmission, fuel, year, milea
 
 function resetCarForm() {
     document.getElementById('car_id').value = "";
-    document.getElementById('submitBtn').innerText = "Add Car";
-    document.getElementById('submitBtn').name = "create";
+
+    // 🔥 Clear all inputs
+    document.querySelectorAll('#carModal input, #carModal textarea, #carModal select').forEach(el => {
+        if (el.type !== 'hidden') {
+            if (el.type === 'file') {
+                el.value = null;   // clear file input
+            } else {
+                el.value = "";
+            }
+        }
+    });
+
+    // Reset button
+    let btn = document.getElementById('submitBtn');
+    btn.innerText = "Add Car";
+    btn.name = "create";
 }
 </script>
 {% endblock %}
