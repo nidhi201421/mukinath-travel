@@ -1034,3 +1034,15 @@ textarea::placeholder {
         margin: 1rem 0 0 0; /* center the Book Now button */
     }
 }
+
+.categories-img {
+    height: 200px; /* or whatever fixed height you want */
+    overflow: hidden; /* hide extra part of the image */
+}
+
+.categories-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* fills container without stretching */
+}
+
