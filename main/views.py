@@ -10,7 +10,7 @@ def home(request):
     hero_sections = HeroSection.objects.filter(page='home', is_active=True)
     cars = Car.objects.all()
     book = Booking.objects.all()
-    about = AboutSection.objects.first()
+    packages = Package.objects.all()[:3]
     counters= Counter.objects.all()
     features = Feature.objects.all().order_by('position')
     services = Service.objects.all()[:3]
@@ -25,7 +25,7 @@ def home(request):
         'hero_sections': hero_sections,
         'cars': cars,
         'book':book,
-        'about':about,
+        'packages': packages,
         'counters':counters,
         'features': features,
         'services': services,
@@ -225,11 +225,31 @@ def package_page(request):
     return render(request, 'frontend/packages.html', context)
 
 def package_detail(request, id):
-    cars = Car.objects.all()
     package = get_object_or_404(Package, id=id)
 
-    context = {
-        'package': package,
-        'cars': cars    
-    }
-    return render(request, 'frontend/package_detail.html', context)
+    return render(request, 'frontend/package_detail.html', {
+        'package': package
+    })
+
+def package_booking(request):
+    if request.method == "POST":
+        package_id = request.POST.get('package_id')
+        package = get_object_or_404(Package, id=package_id)
+
+        PackageBooking.objects.create(
+            package=package,
+            full_name=request.POST.get('full_name'),
+            email=request.POST.get('email'),
+            phone=request.POST.get('phone'),
+            pickup_location=request.POST.get('pickup_location'),
+            dropoff_location=request.POST.get('dropoff_location'),
+            pickup_date=request.POST.get('pickup_date'),
+            return_date=request.POST.get('return_date'),
+            people=request.POST.get('people'),
+            message=request.POST.get('message'),
+        )
+
+        messages.success(request, "Your tour package has been booked successfully!")
+        return redirect('main:package_detail', id=package.id)
+
+    return redirect('main:home')

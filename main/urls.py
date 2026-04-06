@@ -10,8 +10,9 @@ urlpatterns = [
     path('about/', views.about_page, name='about'),
     path('booking/', views.booking_create, name='booking'),
 
-   path('package/', views.package_page, name='package'),
-   path('package/<int:id>/', views.package_detail, name='package_detail'),
+    path('package/', views.package_page, name='package'),
+    path('package/<int:id>/', views.package_detail, name='package_detail'),
+    path('package/booking/', views.package_booking, name='package_booking'),
 
     path('blog/', views.blog_page, name='blog_page'),
     path('blog/<int:blog_id>/', views.blog_detail, name='blog_detail'),

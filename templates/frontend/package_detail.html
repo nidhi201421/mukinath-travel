@@ -46,24 +46,19 @@
 
             <!-- Description -->
             <p class="mb-4">
-                {{ package.description|safe|truncatewords:50 }}
+                {{ package.description|safe }}
             </p>
-
-            <!-- Features (optional static UI) -->
-            <ul class="mb-4">
-                <li>✔ Comfortable Ride</li>
-                <li>✔ Affordable Pricing</li>
-                <li>✔ 24/7 Support</li>
-                <li>✔ Easy Booking</li>
-            </ul>
 
             <!-- Button -->
             <button type="button"
-        class="btn btn-secondary rounded-pill d-flex justify-content-center py-3 w-100"
+        class="btn btn-secondary w-100"
         data-bs-toggle="modal"
-        data-bs-target="#bookingModal">
-                Book This Package
-        </button>
+        data-bs-target="#packageModal"
+        data-id="{{ package.id }}"
+        data-name="{{ package.name }}"
+        data-price="{{ package.price }}">
+    Book This Package
+</button>
 
         </div>
 

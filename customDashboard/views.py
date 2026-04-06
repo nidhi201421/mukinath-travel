@@ -182,7 +182,7 @@ def editProfile(request):
     return render(request, 'dashboard/profile/editProfile.html', {'form': form})
 
 
-from .models import Car, Package, Blog, Service, SiteSetting
+from .models import Car, Package, Blog, PackageBooking, Service, SiteSetting
 from .forms import CarForm, PackageForm, BlogForm, ServiceForm, SiteSettingForm, HeroSectionForm, AboutSectionForm, VehicleCategoryForm, BookingForm, CounterForm, TestimonialForm, FeatureForm, ContactMessageForm, BranchForm
 
 from .forms import *
@@ -347,6 +347,17 @@ def booking_delete(request, id):
     obj = get_object_or_404(Booking, id=id)
     obj.delete()
     return redirect('customDashboard:booking_list')
+
+
+# ================= PACKAGE BOOKING =================
+def package_booking_list(request):
+    bookings = PackageBooking.objects.all()
+    return render(request, 'backend/packages_bookings.html', {'bookings': bookings})
+
+def package_booking_delete(request, id):
+    obj = get_object_or_404(PackageBooking, id=id)
+    obj.delete()
+    return redirect('customDashboard:package_booking_list')
 
 
 # ================= COUNTER =================

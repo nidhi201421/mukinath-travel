@@ -1,0 +1,108 @@
+{% extends 'dashboard/base.html' %}
+{% load static %}
+
+{% block body %}
+<div class="content-page">
+  <div class="content">
+    <div class="container-fluid">
+
+      <h4 class="mb-3">Package Bookings</h4>
+
+      <div class="card shadow-sm">
+        <div class="card-body">
+          <div class="table-responsive">
+            <table class="table table-bordered table-hover align-middle">
+              <thead class="table-light">
+                <tr>
+                  <th>SN</th>
+                  <th>Package</th>
+                  <th>Full Name</th>
+                  <th>Email</th>
+                  <th>Phone</th>
+                  <th>Pickup</th>
+                  <th>Dropoff</th>
+                  <th>Pickup Date</th>
+                  <th>Return Date</th>
+                  <th>People</th>
+                  <th>Created At</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody>
+                {% for booking in bookings %}
+                <tr>
+                  <td>{{ forloop.counter }}</td>
+                  <td>{{ booking.package.name }}</td>
+                  <td>{{ booking.full_name }}</td>
+                  <td>{{ booking.email }}</td>
+                  <td>{{ booking.phone }}</td>
+                  <td>{{ booking.pickup_location }}</td>
+                  <td>{{ booking.dropoff_location }}</td>
+                  <td>{{ booking.pickup_date }}</td>
+                  <td>{{ booking.return_date }}</td>
+                  <td>{{ booking.people }}</td>
+                  <td>{{ booking.created_at }}</td>
+                  <td>
+                    <!-- View Button -->
+                    <a href="#"
+                       class="btn btn-sm btn-info"
+                       data-bs-toggle="modal"
+                       data-bs-target="#viewBooking{{ booking.id }}">
+                       View
+                    </a>
+
+                    <!-- Delete Button -->
+                    <a href="{% url 'customDashboard:package_booking_delete' booking.id %}"
+                       class="btn btn-sm btn-danger"
+                       onclick="return confirm('Delete this booking?')">
+                       Delete
+                    </a>
+                  </td>
+                </tr>
+
+                <!-- Modal for this booking -->
+                <div class="modal fade" id="viewBooking{{ booking.id }}" tabindex="-1">
+                  <div class="modal-dialog modal-lg">
+                    <div class="modal-content">
+
+                      <div class="modal-header">
+                        <h5 class="modal-title">Booking Details</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                      </div>
+
+                      <div class="modal-body">
+                        <p><strong>Package:</strong> {{ booking.package.name }}</p>
+                        <p><strong>Full Name:</strong> {{ booking.full_name }}</p>
+                        <p><strong>Email:</strong> {{ booking.email }}</p>
+                        <p><strong>Phone:</strong> {{ booking.phone }}</p>
+                        <p><strong>Pickup Location:</strong> {{ booking.pickup_location }}</p>
+                        <p><strong>Dropoff Location:</strong> {{ booking.dropoff_location }}</p>
+                        <p><strong>Pickup Date:</strong> {{ booking.pickup_date }}</p>
+                        <p><strong>Return Date:</strong> {{ booking.return_date }}</p>
+                        <p><strong>People:</strong> {{ booking.people }}</p>
+                        <p><strong>Created At:</strong> {{ booking.created_at }}</p>
+                      </div>
+
+                      <div class="modal-footer">
+                        <button class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                      </div>
+
+                    </div>
+                  </div>
+                </div>
+
+                {% empty %}
+                <tr>
+                  <td colspan="12" class="text-center">No Bookings Found</td>
+                </tr>
+                {% endfor %}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+{% endblock %}

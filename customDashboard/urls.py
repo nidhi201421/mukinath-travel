@@ -45,6 +45,10 @@ urlpatterns=[
     path('dashboard/booking/', views.booking_list, name='booking_list'),
     path('dashboard/booking/delete/<int:id>/', views.booking_delete, name='booking_delete'),
 
+    # PACKAGE BOOKING
+    path('dashboard/package-booking/', views.package_booking_list, name='package_booking_list'),
+    path('dashboard/package-booking/delete/<int:id>/', views.package_booking_delete, name='package_booking_delete'),
+
     # COUNTER
     path('dashboard/counter/', views.counter_list, name='counter_list'),
     path('dashboard/counter/delete/<int:id>/', views.counter_delete, name='counter_delete'),

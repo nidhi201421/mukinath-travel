@@ -104,6 +104,44 @@ class Car(models.Model):
 
     def __str__(self):
         return self.name
+    
+
+class Package(models.Model):
+    name = models.CharField(max_length=100)
+    description = CKEditor5Field(config_name='extends')
+    price = models.DecimalField(max_digits=8, decimal_places=2)
+    duration = models.CharField(max_length=50, help_text="e.g. 3 Days / 5 Nights", null=True, blank=True)
+    location = models.CharField(max_length=100,null=True, blank=True)
+    people = models.CharField(max_length=50, help_text="e.g. 2-5 People",null=True, blank=True)
+
+    image = models.ImageField(upload_to='packages/')
+    order = models.PositiveIntegerField(default=0)
+
+    class Meta:
+        ordering = ['order']
+
+    def __str__(self):
+        return self.name   
+
+class PackageBooking(models.Model):
+    package = models.ForeignKey(Package, on_delete=models.CASCADE)
+    full_name = models.CharField(max_length=200)
+    email = models.EmailField()
+    phone = models.CharField(max_length=20)
+
+    pickup_location = models.CharField(max_length=200)
+    dropoff_location = models.CharField(max_length=200)
+
+    pickup_date = models.DateField()
+    return_date = models.DateField()
+
+    people = models.IntegerField(default=1)
+    message = models.TextField(blank=True, null=True)
+
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    def __str__(self):
+        return f"{self.full_name} - {self.package.name}"      
 
 
 class Booking(models.Model):
@@ -125,9 +163,8 @@ class Booking(models.Model):
     created_at = models.DateTimeField(auto_now_add=True)
 
     def __str__(self):
-        return f"{self.full_name} - {self.car.name}" 
-
-
+        return f"{self.full_name} - {self.car.name}"   
+    
 
 
 class Service(models.Model):
@@ -215,24 +252,6 @@ class Branch(models.Model):
     created_at = models.DateTimeField(auto_now_add=True)
 
     def __str__(self):
-        return self.name    
-    
-    
-class Package(models.Model):
-    name = models.CharField(max_length=100)
-    description = CKEditor5Field(config_name='extends')
-    price = models.DecimalField(max_digits=8, decimal_places=2)
-    duration = models.CharField(max_length=50, help_text="e.g. 3 Days / 5 Nights")
-    location = models.CharField(max_length=100)
-    people = models.CharField(max_length=50, help_text="e.g. 2-5 People")
-
-    image = models.ImageField(upload_to='packages/')
-    order = models.PositiveIntegerField(default=0)
-
-    class Meta:
-        ordering = ['order']
-
-    def __str__(self):
-        return self.name     
+        return self.name        
 
               
