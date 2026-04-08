@@ -24,6 +24,7 @@
                   <th>Pickup Date</th>
                   <th>Return Date</th>
                   <th>People</th>
+                  <th>Message</th>
                   <th>Created At</th>
                   <th>Actions</th>
                 </tr>
@@ -41,6 +42,7 @@
                   <td>{{ booking.pickup_date }}</td>
                   <td>{{ booking.return_date }}</td>
                   <td>{{ booking.people }}</td>
+                  <td>{{ booking.message }}</td>
                   <td>{{ booking.created_at }}</td>
                   <td>
                     <!-- View Button -->
@@ -80,6 +82,7 @@
                         <p><strong>Pickup Date:</strong> {{ booking.pickup_date }}</p>
                         <p><strong>Return Date:</strong> {{ booking.return_date }}</p>
                         <p><strong>People:</strong> {{ booking.people }}</p>
+                        <p><strong>Message:</strong> {{ booking.message }}</p>
                         <p><strong>Created At:</strong> {{ booking.created_at }}</p>
                       </div>
 

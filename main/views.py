@@ -3,6 +3,8 @@ from importlib.resources import Package
 from django.shortcuts import render, get_object_or_404, redirect
 from customDashboard.models import *
 from django.contrib import messages
+from django.core.mail import send_mail
+from django.conf import settings
 
 # Create your views here.
 
@@ -83,6 +85,23 @@ def booking_create(request):
             return_date=return_date,
             message=message
         )
+
+        # Send email to admin
+        subject = f'New Car Booking by {full_name}'
+        body = f"""
+        You have a new car booking:
+
+        Name: {full_name}
+        Email: {email}
+        Phone: {phone}
+        Car ID: {car_id}
+        Pickup: {pickup_location}
+        Dropoff: {dropoff_location}
+        Pickup Date: {pickup_date}
+        Return Date: {return_date}
+        Message: {message}
+        """
+        send_mail(subject, body, settings.DEFAULT_FROM_EMAIL, ['n1348256@gmail.com'])
         messages.success(request, "Booking created!")
         return redirect('main:home')
     return redirect('main:home')
@@ -236,18 +255,48 @@ def package_booking(request):
         package_id = request.POST.get('package_id')
         package = get_object_or_404(Package, id=package_id)
 
+        # Get form data
+        full_name = request.POST.get('full_name')
+        email = request.POST.get('email')
+        phone = request.POST.get('phone')
+        pickup_location = request.POST.get('pickup_location')
+        dropoff_location = request.POST.get('dropoff_location')
+        pickup_date = request.POST.get('pickup_date')
+        return_date = request.POST.get('return_date')
+        people = request.POST.get('people')
+        message_text = request.POST.get('message')
+
+        # Save booking
         PackageBooking.objects.create(
             package=package,
-            full_name=request.POST.get('full_name'),
-            email=request.POST.get('email'),
-            phone=request.POST.get('phone'),
-            pickup_location=request.POST.get('pickup_location'),
-            dropoff_location=request.POST.get('dropoff_location'),
-            pickup_date=request.POST.get('pickup_date'),
-            return_date=request.POST.get('return_date'),
-            people=request.POST.get('people'),
-            message=request.POST.get('message'),
+            full_name=full_name,
+            email=email,
+            phone=phone,
+            pickup_location=pickup_location,
+            dropoff_location=dropoff_location,
+            pickup_date=pickup_date,
+            return_date=return_date,
+            people=people,
+            message=message_text,
         )
+
+        # Send email to admin
+        subject = f'New Package Booking by {full_name}'
+        body = f"""
+You have a new tour package booking:
+
+Name: {full_name}
+Email: {email}
+Phone: {phone}
+Package: {package.name}
+People: {people}
+Pickup: {pickup_location}
+Dropoff: {dropoff_location}
+Pickup Date: {pickup_date}
+Return Date: {return_date}
+Message: {message_text}
+"""
+        send_mail(subject, body, settings.DEFAULT_FROM_EMAIL, ['n1348256@gmail.com'])
 
         messages.success(request, "Your tour package has been booked successfully!")
         return redirect('main:package_detail', id=package.id)

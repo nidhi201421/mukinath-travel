@@ -67,10 +67,10 @@
                     onclick="editCar(
                       '{{ car.id }}',
                       '{{ car.name|escapejs }}',
-                      '{{ car.review }}',
+                      '{{ car.review|escapejs }}',
                       '{{ car.price_per_day }}',
                       '{{ car.seats }}',
-                      '{{ car.transmission }}',
+                      '{{ car.transmission|escapejs }}',
                       '{{ car.fuel_type|escapejs }}',
                       '{{ car.year }}',
                       '{{ car.mileage|escapejs }}',

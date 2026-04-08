@@ -89,9 +89,9 @@ class VehicleCategory(models.Model):
     
 class Car(models.Model):
     name = models.CharField(max_length=100)
-    image = models.ImageField(upload_to='cars/')
-    review = models.DecimalField(max_digits=2, decimal_places=1, default=5.0)
-    price_per_day = models.DecimalField(max_digits=6, decimal_places=2)
+    image = models.ImageField(upload_to='cars/', null=True, blank=True)
+    review = models.DecimalField(max_digits=3, decimal_places=1, default=5.0)
+    price_per_day = models.DecimalField(max_digits=8, decimal_places=2)
     seats = models.PositiveIntegerField()
     transmission = models.CharField(max_length=10, choices=(('AT','AT'),('MT','MT')))
     fuel_type = models.CharField(max_length=20)

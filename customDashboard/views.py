@@ -506,22 +506,27 @@ def branch_delete(request, id):
 # ------------------ CAR CRUD ------------------
 
 def car_list(request):
-    cars = Car.objects.all()
+    cars = Car.objects.all().order_by('order')
     form = CarForm()
 
     # CREATE
-    if request.method == 'POST' and 'create' in request.POST:
-        form = CarForm(request.POST, request.FILES)
-        if form.is_valid():
-            form.save()
-            messages.success(request, "Car added successfully!")
-            return redirect('customDashboard:car_list')
-        else:
-            messages.error(request, "Failed to add car. Check the form.")
+    if request.method == 'POST':
+        car_id = request.POST.get('car_id')
+
+        # CREATE
+        if 'create' in request.POST:
+            form = CarForm(request.POST, request.FILES)
+
+            if form.is_valid():
+                form.save()
+                messages.success(request, "Car added successfully!")
+                return redirect('customDashboard:car_list')
+            else:
+                print(form.errors)
+                messages.error(request, "Failed to add car. Check the form.")
 
     # UPDATE
-    if request.method == 'POST' and 'update' in request.POST:
-        car_id = request.POST.get('car_id')
+    elif 'update' in request.POST:
         car = get_object_or_404(Car, id=car_id)
         form = CarForm(request.POST, request.FILES, instance=car)
         if form.is_valid():
@@ -529,6 +534,7 @@ def car_list(request):
             messages.success(request, "Car updated successfully!")
             return redirect('customDashboard:car_list')
         else:
+            print(form.errors)
             messages.error(request, "Failed to update car. Check the form.")
 
     context = {

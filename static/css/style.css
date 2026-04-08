@@ -1046,3 +1046,27 @@ textarea::placeholder {
     object-fit: cover; /* fills container without stretching */
 }
 
+
+/* Floating WhatsApp Button */
+.whatsapp-icon {
+    position: fixed;          /* stays on screen while scrolling */
+    bottom: 20px;             /* distance from bottom */
+    right: 20px;              /* distance from right */
+    width: 60px;
+    height: 60px;
+    background-color: #25D366;  /* WhatsApp green */
+    color: white;
+    border-radius: 50%;       /* makes it circular */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 30px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+    z-index: 9999;            /* stay above everything */
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.whatsapp-icon:hover {
+    transform: scale(1.1);     /* slight zoom on hover */
+    box-shadow: 0 8px 20px rgba(0,0,0,0.4);
+}
